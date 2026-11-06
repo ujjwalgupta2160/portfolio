@@ -1,0 +1,20 @@
+{
+  "name": "poorfolio-lusion-webgl",
+  "version": "1.0.0",
+  "description": "Award-winning creative developer portfolio with WebGL fluid simulation, Lenis smooth scrolling, and strict 60-30-10 palette rules.",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "gsap",
+    "lenis",
+    "portfolio",
+    "lusion"
+  ],
+  "author": "Creative Web Developer",
+  "license": "MIT"
+}
+

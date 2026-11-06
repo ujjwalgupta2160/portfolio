@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" class="lenis lenis-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ujjwal Gupta — Creative Developer & Algorithmic Problem Solver</title>
+  <meta name="description" content="High-end editorial personal portfolio of Ujjwal Gupta: First-year CS student at Newton School of Technology, Pune. Creative Developer, ICPC Competitor & Open-Source Enthusiast." />
+
+  <!-- Fonts: The Modern Editorial (Playfair Display + Plus Jakarta Sans + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- External CDN Libraries (GSAP, ScrollTrigger, Lenis) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+</head>
+<body class="bg-ivory text-noir overflow-x-hidden selection:bg-accent selection:text-white">
+
+  <!-- Grain Overlay for Film Aesthetic -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Optional HTML5 Ambient Audio Track (Place your Mixkit track as ./audio/ambient.mp3) -->
+  <audio id="ambientAudioTrack" src="./audio/ambient.mp3" preload="auto" loop></audio>
+
+  <!-- ==========================================================================
+       CINEMATIC SLIDING EDITORIAL INTRO SCREEN
+       ========================================================================== -->
+  <div class="intro-screen-overlay" id="intro-screen">
+    <!-- Split Sliding Curtain Panels (Slide left & right on enter) -->
+    <div class="intro-slide-panel left"></div>
+    <div class="intro-slide-panel right"></div>
+
+    <div class="intro-container-inner">
+      <!-- Top Bar: Status + Audio Pill + Skip -->
+      <div class="intro-top-bar">
+        <div class="intro-meta-pill">
+          <span class="status-indicator"></span> ARCHIVE INITIATION &bull; VOL. XXIV
+        </div>
+
+        <div class="intro-top-actions">
+          <!-- Ambient Sound Toggle -->
+          <button class="audio-toggle-btn" aria-label="Toggle background audio">
+            <span class="audio-bars">
+              <span class="bar b1"></span>
+              <span class="bar b2"></span>
+              <span class="bar b3"></span>
+              <span class="bar b4"></span>
+            </span>
+            <span class="audio-toggle-label">SOUND ON</span>
+          </button>
+
+          <!-- Quick Skip Button -->
+          <button class="skip-intro-btn" id="skipIntroBtn">
+            <span>SKIP INTRO</span>
+            <span class="skip-arrow">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Editorial Sliding Card -->
+      <div class="intro-slider-content">
+        <div class="intro-tagline">// NEWTON SCHOOL OF TECHNOLOGY &bull; PUNE</div>
+        
+        <h2 class="intro-hero-title">
+          Ujjwal <em>Gupta</em><span class="text-accent">.</span>
+        </h2>
+
+        <p class="intro-hero-sub">
+          <em>Creative</em> Developer &amp; <em>Algorithmic</em> Problem Solver
+        </p>
+
+        <p class="intro-editorial-quote">
+          &ldquo;First-year student at Newton School of Technology, Pune &mdash; diving into cutting-edge web architectures, competitive algorithms, and open-source craftsmanship.&rdquo;
+        </p>
+
+        <!-- Massive Interactive Sliding Arrow Button with Keyboard Hint -->
+        <div class="intro-enter-wrapper">
+          <button class="intro-enter-btn" id="introEnterBtn">
+            <span class="enter-btn-text">ENTER THE FOLIO</span>
+            <span class="enter-arrow-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </button>
+
+          <div class="keyboard-enter-hint">
+            <kbd class="kbd-key">ENTER ↵</kbd>
+            <span class="hint-text">PRESS KEYBOARD ENTER OR CLICK TO UNVEIL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Footnote -->
+      <div class="intro-bottom-row">
+        <span>ICPC COMPETITOR &bull; HACKTOBERFEST CONTRIBUTOR</span>
+        <span class="dot-sep">&bull;</span>
+        <span>EXPERIENCING WITH AMBIENT AUDIO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSS Decorative Background Shapes -->
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="bg-shape s1"></div>
+    <div class="bg-shape s2"></div>
+    <div class="bg-shape s3"></div>
+    <div class="bg-shape s4"></div>
+    <div class="bg-shape s5"></div>
+    <div class="bg-shape s6"></div>
+  </div>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-logo">
+        <span class="logo-symbol">&para;</span>
+        <span class="logo-text">Ujjwal Gupta<span class="text-accent">.</span></span>
+      </a>
+
+      <!-- Ambient Sound Player Pill in Header -->
+      <button class="audio-toggle-btn header-audio-btn" aria-label="Toggle background audio">
+        <span class="audio-bars">
+          <span class="bar b1"></span>
+          <span class="bar b2"></span>
+          <span class="bar b3"></span>
+          <span class="bar b4"></span>
+        </span>
+        <span class="audio-toggle-label">SOUND</span>
+      </button>
+
+      <div class="header-status">
+        <span class="status-indicator"></span>
+        <span class="status-label">NST PUNE &bull; OPEN TO ROLES &amp; EXPLORATION</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#about" class="nav-link">JOURNEY &amp; AWARDS</a>
+        <a href="#projects" class="nav-link">PROJECTS <span class="nav-counter">(02)</span></a>
+        <a href="#contact" class="nav-link">GET IN TOUCH</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <a href="#hero" class="mobile-nav-item"><span>01</span> APEX</a>
+      <a href="#about" class="mobile-nav-item"><span>02</span> JOURNEY &amp; AWARDS</a>
+      <a href="#projects" class="mobile-nav-item"><span>03</span> FEATURED WORKS</a>
+      <a href="#contact" class="mobile-nav-item"><span>04</span> CONTACT BOX</a>
+    </div>
+  </div>
+
+  <!-- Smooth Scroll Viewport Wrapper (Lenis Root) -->
+  <main id="main-content">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero-section">
+
+      <!-- STICKER: Waving stickman, bottom-right of hero -->
+      <div class="sticker sticker-hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Head -->
+          <circle cx="40" cy="14" r="11" stroke="#C93B2B" stroke-width="3" fill="rgba(201,59,43,0.08)"/>
+          <!-- Smile -->
+          <path d="M34 16 Q40 21 46 16" stroke="#C93B2B" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Eyes -->
+          <circle cx="36" cy="12" r="1.8" fill="#C93B2B"/>
+          <circle cx="44" cy="12" r="1.8" fill="#C93B2B"/>
+          <!-- Body -->
+          <line x1="40" y1="25" x2="40" y2="68" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+          <!-- Left arm (down) -->
+          <line x1="40" y1="38" x2="18" y2="55" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+          <!-- Right arm (waving, animated via class) -->
+          <line x1="40" y1="38" x2="62" y2="22" stroke="#C93B2B" stroke-width="3" stroke-linecap="round" class="wave-arm"/>
+          <!-- Left leg -->
+          <line x1="40" y1="68" x2="24" y2="98" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+          <!-- Right leg -->
+          <line x1="40" y1="68" x2="56" y2="98" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="sticker-bubble">Hi! 👋</div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-top-meta">
+          <span class="tag-pill"><span class="accent-dot"></span> NEWTON SCHOOL OF TECHNOLOGY &bull; PUNE</span>
+          <span class="coord-label">LAT: 18.5204&deg; N &bull; LON: 73.8567&deg; E &bull; REALTIME</span>
+        </div>
+
+        <!-- Tech Telemetry HUD Banner -->
+        <div class="hero-tech-hud">
+          <div class="hud-item"><span class="hud-indicator active"></span> <span class="hud-key">CORE:</span> <span class="hud-val">ONLINE (DEV_V2.4)</span></div>
+          <div class="hud-sep">//</div>
+          <div class="hud-item"><span class="hud-key">COMPILER:</span> <span class="hud-val">CLANG++ 17 [-O3]</span></div>
+          <div class="hud-sep">//</div>
+          <div class="hud-item"><span class="hud-key">STACK:</span> <span class="hud-val">C++20 &bull; REACT 19 &bull; MEDIAPIPE</span></div>
+          <div class="hud-sep">//</div>
+          <div class="hud-item hud-pill-metrics"><span class="metric-dot"></span> <span class="hud-val">LATENCY: 14MS &bull; 60 FPS</span></div>
+        </div>
+
+        <div class="hero-title-container">
+          <div class="hero-badge-tag">// VOL. XXIV &mdash; MODERN EDITORIAL ARCHIVE</div>
+          <h1 class="hero-title" id="heroTitle">
+            <span class="hero-title-line" data-speed="0.25">Ujjwal</span>
+            <span class="hero-title-line line-indent" data-speed="0.5"><em>Gupta</em><span class="text-accent">.</span></span>
+          </h1>
+          <p class="hero-subheadline">
+            <em>Creative</em> Developer <span class="text-accent">&amp;</span> <em>Algorithmic</em> Problem Solver
+          </p>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <div class="hero-bio-short">
+            <p>
+              Pairing classical editorial elegance with mathematical precision. Exploring fluid WebGL physics, spatial machine perception, and high-performance algorithms.
+            </p>
+          </div>
+          
+          <div class="hero-cta-wrapper">
+            <a href="#contactBox" class="hero-btn-explore">
+              <span class="btn-text">CONTACT ME</span>
+              <span class="btn-circle-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-scroll-indicator">
+            <div class="scroll-track">
+              <div class="scroll-thumb"></div>
+            </div>
+            <span class="scroll-text">DISCOVER THE FOLIO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2. ABOUT & JOURNEY SECTION -->
+    <section id="about" class="about-section">
+      <div class="section-container">
+
+        <!-- STICKER: Coding stickman near tech stack -->
+        <div class="sticker sticker-coder" aria-hidden="true">
+          <svg viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Head -->
+            <circle cx="50" cy="15" r="12" stroke="#C93B2B" stroke-width="3" fill="rgba(201,59,43,0.08)"/>
+            <!-- Glasses -->
+            <rect x="34" y="10" width="10" height="7" rx="3" stroke="#121316" stroke-width="1.5" fill="none"/>
+            <rect x="46" y="10" width="10" height="7" rx="3" stroke="#121316" stroke-width="1.5" fill="none"/>
+            <line x1="44" y1="13" x2="46" y2="13" stroke="#121316" stroke-width="1.5"/>
+            <!-- Body -->
+            <line x1="50" y1="27" x2="50" y2="72" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+            <!-- Arms reaching forward (typing) -->
+            <line x1="50" y1="40" x2="22" y2="58" stroke="#C93B2B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="40" x2="78" y2="58" stroke="#C93B2B" stroke-width="3" stroke-linecap="round"/>
+            <!-- Laptop -->
+            <rect x="16" y="58" width="68" height="38" rx="6" stroke="#121316" stroke-width="2.5" fill="rgba(18,19,22,0.05)"/>
+            <text x="27" y="82" font-family="monospace" font-size="12" fill="#C93B2B">&lt;/&gt;</text>
+            <!-- Legs -->
+            <line x1="50" y1="72" x2="34" y2="108" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="72" x2="66" y2="108" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="sticker-label">coding...</div>
+        </div>
+        <div class="section-badge">
+          <span class="badge-index">01</span>
+          <span class="badge-title">NARRATIVE &amp; SCHOLARSHIP</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-lead">
+            <h2 class="about-headline reveal-text">
+              Diving into new technologies, experimenting with web systems, and <span class="highlight-accent"><em>finding my craft</em></span> through deliberate iteration.
+            </h2>
+            <div class="about-quote-box">
+              <span class="quote-tag">// ACADEMIC FOUNDATION</span>
+              <p>First-year student at <strong>Newton School of Technology, Pune</strong>, currently in an immersive exploratory phase—diving into new technologies, experimenting with modern web development, and finding my unique niche.</p>
+            </div>
+          </div>
+
+          <div class="about-details">
+            <div class="journey-narrative-card">
+              <div class="journey-icon-wrap">
+                <span class="journey-icon">&sect;</span>
+                <span class="journey-meta-tag">OPEN SOURCE &amp; HACKTOBERFEST</span>
+              </div>
+              <p class="reveal-p">
+                Active learner and open-source enthusiast. Recently participated in <strong>Hacktoberfest</strong>, embracing the global developer community, actively learning from pull request reviews and rejections, and constantly iterating to improve my code quality and architectural maturity.
+              </p>
+            </div>
+
+            <p class="reveal-p">
+              Whether optimizing C++ graph traversal algorithms under strict ICPC time ceilings or wiring browser-based computer vision pipelines with Google MediaPipe, every project is a testing ground for curiosity and engineering rigor.
+            </p>
+
+            <div class="tech-stack-row">
+              <div class="stack-item">
+                <div class="stack-item-header">
+                  <span class="stack-tag">// 01 LANGUAGES</span>
+                  <span class="stack-badge-tech">COMPILED &amp; SCRIPTED</span>
+                </div>
+                <div class="stack-chips">
+                  <span class="tech-chip highlight"><i class="chip-dot"></i>C++ (C++20 / STL)</span>
+                  <span class="tech-chip">JavaScript (ESNext)</span>
+                  <span class="tech-chip">Python 3</span>
+                </div>
+                <div class="stack-metric">MEMORY OVERHEAD: 0ms &bull; STRICT TIME CEILING</div>
+              </div>
+
+              <div class="stack-item">
+                <div class="stack-item-header">
+                  <span class="stack-tag">// 02 WEB ARCHITECTURE</span>
+                  <span class="stack-badge-tech">REACTIVE PIPELINE</span>
+                </div>
+                <div class="stack-chips">
+                  <span class="tech-chip highlight"><i class="chip-dot"></i>React 19 (Concurrent)</span>
+                  <span class="tech-chip">Vite (ESBuild)</span>
+                  <span class="tech-chip">CSS Grid / Flexbox</span>
+                </div>
+                <div class="stack-metric">HMR LATENCY: &lt; 50ms &bull; 100/100 LIGHTHOUSE</div>
+              </div>
+
+              <div class="stack-item">
+                <div class="stack-item-header">
+                  <span class="stack-tag">// 03 MOTION ENGINES</span>
+                  <span class="stack-badge-tech">GPU ACCELERATED</span>
+                </div>
+                <div class="stack-chips">
+                  <span class="tech-chip">GSAP 3.12</span>
+                  <span class="tech-chip">ScrollTrigger</span>
+                  <span class="tech-chip">Lenis Smooth Scroll</span>
+                </div>
+                <div class="stack-metric">FRAME TARGET: 60 - 120 FPS FLUID PHYSICS</div>
+              </div>
+
+              <div class="stack-item">
+                <div class="stack-item-header">
+                  <span class="stack-tag">// 04 SPATIAL AI &amp; PERCEPTION</span>
+                  <span class="stack-badge-tech">EDGE TENSORFLOW</span>
+                </div>
+                <div class="stack-chips">
+                  <span class="tech-chip highlight"><i class="chip-dot"></i>Google MediaPipe</span>
+                  <span class="tech-chip">Web Speech API</span>
+                  <span class="tech-chip">Computer Vision</span>
+                </div>
+                <div class="stack-metric">21 3D HAND LANDMARKS &bull; ZERO LATENCY TTS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW INTERACTIVE TECH ARTIFACT: Algorithmic & Vision Code Terminal -->
+        <div class="dev-terminal-wrapper" id="devTerminal">
+          <div class="dev-terminal-header">
+            <div class="terminal-traffic-lights">
+              <span class="light red"></span>
+              <span class="light yellow"></span>
+              <span class="light green"></span>
+            </div>
+            <div class="terminal-title">
+              <span class="terminal-icon">&lambda;</span> ujjwal@nst-pune: ~/algorithmic-sandbox
+            </div>
+            <div class="terminal-actions">
+              <button class="terminal-btn-copy" id="copyCodeBtn" title="Copy code to clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copy-text">COPY</span>
+              </button>
+              <button class="terminal-btn-run" id="runCodeBtn" title="Execute simulation in sandbox">
+                <span class="run-icon">&rtrif;</span>
+                <span class="run-text">RUN BINARY</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Terminal Tab Bar -->
+          <div class="dev-terminal-tabs">
+            <button class="terminal-tab active" data-tab="icpc">
+              <span class="tab-badge cpp">C++</span> icpc_dijkstra.cpp <span class="tab-badge-accent">O((V+E)logV)</span>
+            </button>
+            <button class="terminal-tab" data-tab="vision">
+              <span class="tab-badge ts">TS</span> mediapipe_gesture.ts <span class="tab-badge-accent">60 FPS</span>
+            </button>
+            <button class="terminal-tab" data-tab="telemetry">
+              <span class="tab-badge sh">SH</span> sys_bench.sh <span class="tab-badge-accent">SYS_DIAG</span>
+            </button>
+          </div>
+
+          <!-- Terminal Content Panels -->
+          <div class="dev-terminal-body">
+            <!-- Panel 1: ICPC Dijkstra Snippet -->
+            <pre class="terminal-code-block active" id="tabContent-icpc"><code><span class="code-comment">// ICPC Competitive Programming Template — Optimized Dijkstra with Fast I/O</span>
+<span class="code-keyword">#include</span> <span class="code-string">&lt;bits/stdc++.h&gt;</span>
+<span class="code-keyword">using namespace</span> std;
+
+<span class="code-keyword">static const auto</span> fast_io = []() {
+    ios_base::sync_with_stdio(<span class="code-bool">false</span>);
+    cin.tie(<span class="code-keyword">nullptr</span>);
+    <span class="code-keyword">return</span> <span class="code-number">0</span>;
+}();
+
+<span class="code-keyword">template</span>&lt;<span class="code-keyword">typename</span> T&gt;
+<span class="code-keyword">using</span> min_heap = priority_queue&lt;T, vector&lt;T&gt;, greater&lt;T&gt;&gt;;
+
+vector&lt;<span class="code-type">long long</span>&gt; <span class="code-function">solve_icpc_shortest_path</span>(<span class="code-type">int</span> n, <span class="code-keyword">const</span> vector&lt;vector&lt;pair&lt;<span class="code-type">int</span>, <span class="code-type">int</span>&gt;&gt;&gt;&amp; adj, <span class="code-type">int</span> src) {
+    vector&lt;<span class="code-type">long long</span>&gt; dist(n + <span class="code-number">1</span>, <span class="code-number">1e18</span>);
+    min_heap&lt;pair&lt;<span class="code-type">long long</span>, <span class="code-type">int</span>&gt;&gt; pq;
+    dist[src] = <span class="code-number">0</span>;
+    pq.emplace(<span class="code-number">0</span>, src);
+
+    <span class="code-keyword">while</span> (!pq.empty()) {
+        <span class="code-keyword">auto</span> [d, u] = pq.top(); pq.pop();
+        <span class="code-keyword">if</span> (d &gt; dist[u]) <span class="code-keyword">continue</span>;
+        <span class="code-keyword">for</span> (<span class="code-keyword">const auto</span>&amp; [v, w] : adj[u]) {
+            <span class="code-keyword">if</span> (dist[u] + w &lt; dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.emplace(dist[v], v);
+            }
+        }
+    }
+    <span class="code-keyword">return</span> dist; <span class="code-comment">// Complexity: O((V + E) log V)</span>
+}</code></pre>
+
+            <!-- Panel 2: MediaPipe Vision Snippet -->
+            <pre class="terminal-code-block" id="tabContent-vision"><code><span class="code-comment">// Uni-Sign: Realtime Google MediaPipe Hands 3D Spatial Landmark Pipeline</span>
+<span class="code-keyword">import</span> { Hands, <span class="code-type">Results</span> } <span class="code-keyword">from</span> <span class="code-string">'@mediapipe/hands'</span>;
+<span class="code-keyword">import</span> { Camera } <span class="code-keyword">from</span> <span class="code-string">'@mediapipe/camera_utils'</span>;
+
+<span class="code-keyword">export class</span> <span class="code-function">GestureSynthesizer</span> {
+  <span class="code-keyword">private</span> synth: SpeechSynthesis = window.speechSynthesis;
+  <span class="code-keyword">private</span> hands: Hands;
+
+  <span class="code-function">constructor</span>(videoElement: HTMLVideoElement) {
+    <span class="code-keyword">this</span>.hands = <span class="code-keyword">new</span> Hands({
+      locateFile: (file) =&gt; <span class="code-string">`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`</span>
+    });
+    <span class="code-keyword">this</span>.hands.setOptions({
+      maxNumHands: <span class="code-number">2</span>,
+      modelComplexity: <span class="code-number">1</span>,
+      minDetectionConfidence: <span class="code-number">0.75</span>,
+      minTrackingConfidence: <span class="code-number">0.65</span>
+    });
+    <span class="code-keyword">this</span>.hands.onResults(<span class="code-keyword">this</span>.processSpatialGeometry);
+  }
+
+  <span class="code-keyword">private</span> processSpatialGeometry = (results: <span class="code-type">Results</span>) =&gt; {
+    <span class="code-keyword">if</span> (!results.multiHandLandmarks?.length) <span class="code-keyword">return</span>;
+    <span class="code-keyword">const</span> landmarks = results.multiHandLandmarks[<span class="code-number">0</span>]; <span class="code-comment">// 21 points 3D vector</span>
+    <span class="code-keyword">const</span> gestureLabel = <span class="code-keyword">this</span>.classifyISLGesture(landmarks);
+    <span class="code-keyword">if</span> (gestureLabel) <span class="code-keyword">this</span>.dispatchSpeechSynthesis(gestureLabel);
+  };
+}</code></pre>
+
+            <!-- Panel 3: System Telemetry Snippet -->
+            <pre class="terminal-code-block" id="tabContent-telemetry"><code><span class="code-comment">#!/usr/bin/env bash</span>
+<span class="code-comment"># Ujjwal Gupta — Hardware &amp; Toolchain Diagnostic Telemetry</span>
+echo <span class="code-string">"== NST PUNE // CORE ARCHITECTURE DIAGNOSTICS =="</span>
+echo <span class="code-string">"STATUS:      ONLINE (60 FPS NOMINAL)"</span>
+echo <span class="code-string">"COMPILER:    Apple Clang 17.0.6 (x86_64 / arm64-apple-darwin)"</span>
+echo <span class="code-string">"FLAGS:       -O3 -march=native -Wall -Wextra -std=c++20"</span>
+echo <span class="code-string">"ALGORITHMS:  ICPC Preliminary Round Validated"</span>
+echo <span class="code-string">"FRAMEWORK:   React 19 + Vite 6.0 + Google MediaPipe"</span>
+echo <span class="code-string">"CORE VITALS: FCP 0.4s | LCP 0.7s | CLS 0.00 | INP 12ms"</span>
+echo <span class="code-string">"DIAGNOSTIC:  100% HEALTHY — READY FOR COLLABORATION"</span></code></pre>
+
+            <!-- Console Output Area -->
+            <div class="terminal-console-output" id="terminalOutput">
+              <div class="console-prompt">
+                <span class="prompt-arrow">&gt;</span> <span class="console-log-text">Sandbox environment ready. Click "RUN BINARY" to execute real-time algorithmic benchmark.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Notable Achievements Block -->
+        <div class="achievements-wrapper" id="achievementsWrapper">
+
+          <!-- STICKER: Trophy stickman on achievements -->
+          <div class="sticker sticker-trophy" aria-hidden="true">
+            <svg viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 8 h24 v20 a12 12 0 0 1-24 0 Z" stroke="#C93B2B" stroke-width="2.5" fill="rgba(201,59,43,0.1)"/>
+              <path d="M18 15 H8 a8 8 0 0 0 10 12" stroke="#C93B2B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M42 15 H52 a8 8 0 0 1-10 12" stroke="#C93B2B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <line x1="30" y1="38" x2="30" y2="52" stroke="#121316" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="20" y="52" width="20" height="6" rx="3" stroke="#121316" stroke-width="2" fill="rgba(18,19,22,0.07)"/>
+              <text x="24" y="27" font-family="monospace" font-size="11" fill="#C93B2B" font-weight="bold">1st</text>
+            </svg>
+          </div>
+          <!-- Simple decorative overlay -->
+          <div class="achievements-bg-animation">
+            <div class="achievements-dot-grid"></div>
+            <div class="achievements-glow-spot"></div>
+            <div class="achievements-grid-overlay"></div>
+          </div>
+
+          <div class="achievements-header">
+            <div>
+              <h3 class="achievements-title">Notable <em>Achievements</em> &amp; Milestones</h3>
+              <p class="achievements-caption">Algorithmic complexity, competitive optimization, and standardized engineering excellence.</p>
+            </div>
+            <span class="achievements-sub">// REALTIME COMPUTATIONAL GRAPH</span>
+          </div>
+
+          <div class="achievements-grid">
+            <!-- Achievement Card 1: ICPC -->
+            <div class="achievement-card" data-achievement-type="icpc">
+              <div class="card-glow"></div>
+              
+              <!-- Algorithmic Graph Ornament -->
+              <div class="card-corner-ornament graph-ornament">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <circle cx="10" cy="10" r="3" fill="var(--color-accent)"/>
+                  <circle cx="30" cy="14" r="3" fill="var(--color-text-main)"/>
+                  <circle cx="20" cy="30" r="3" fill="var(--color-accent)"/>
+                  <line x1="10" y1="10" x2="30" y2="14" stroke="var(--color-border-bright)" stroke-width="1.5"/>
+                  <line x1="30" y1="14" x2="20" y2="30" stroke="var(--color-border-bright)" stroke-width="1.5"/>
+                  <line x1="10" y1="10" x2="20" y2="30" stroke="var(--color-border-bright)" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <div class="achievement-top">
+                <span class="achievement-badge">ICPC PRELIMINARY ROUND</span>
+                <span class="achievement-tech">C++ / STL / GRAPH THEORY</span>
+              </div>
+              <h4 class="achievement-role">ICPC Competitor</h4>
+              <p class="achievement-description">
+                Solved complex algorithmic challenges under strict time and space complexity constraints using <strong>C++</strong> in the preliminary round of the International Collegiate Programming Contest (ICPC), applying dynamic programming, graph algorithms, and amortized data structures.
+              </p>
+              <div class="achievement-footer">
+                <span class="metric-pill">TIME COMPLEXITY: O(N log N)</span>
+                <span class="metric-pill">OPTIMIZED C++ PIPELINE</span>
+              </div>
+            </div>
+
+            <!-- Achievement Card 2: National Entrances -->
+            <div class="achievement-card" data-achievement-type="national">
+              <div class="card-glow"></div>
+
+              <!-- Analytical Radar Coordinate Ornament -->
+              <div class="card-corner-ornament radar-ornament">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="16" stroke="var(--color-border-bright)" stroke-dasharray="2 2"/>
+                  <circle cx="20" cy="20" r="8" stroke="var(--color-accent)"/>
+                  <line x1="4" y1="20" x2="36" y2="20" stroke="var(--color-border)"/>
+                  <line x1="20" y1="4" x2="20" y2="36" stroke="var(--color-border)"/>
+                </svg>
+              </div>
+
+              <div class="achievement-top">
+                <span class="achievement-badge">NATIONAL ENTRANCES</span>
+                <span class="achievement-tech">ANALYTICAL RIGOR</span>
+              </div>
+              <h4 class="achievement-role">Top Tier Aspirant</h4>
+              <p class="achievement-description">
+                Successfully qualified highly competitive National Engineering Entrance examinations including <strong>JEE Main</strong>, <strong>COMEDK</strong>, and <strong>VITEEE</strong>, demonstrating strong analytical and mathematical problem-solving velocity.
+              </p>
+              <div class="achievement-footer">
+                <span class="metric-pill">STANDARDIZED APTITUDE</span>
+                <span class="metric-pill">QUANTITATIVE FOUNDATION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 3. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="projects-section">
+      <div class="section-container">
+        <div class="section-header-wide">
+
+          <!-- STICKER: Thinking stickman near projects -->
+          <div class="sticker sticker-think" aria-hidden="true">
+            <svg viewBox="0 0 90 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head -->
+              <circle cx="45" cy="16" r="13" stroke="#C93B2B" stroke-width="3" fill="rgba(201,59,43,0.08)"/>
+              <!-- Thinking face: hand on chin -->
+              <path d="M38 18 Q45 23 52 18" stroke="#121316" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <circle cx="40" cy="13" r="2" fill="#121316"/>
+              <circle cx="50" cy="13" r="2" fill="#121316"/>
+              <!-- Body -->
+              <line x1="45" y1="29" x2="45" y2="74" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+              <!-- Right arm — hand on chin pose -->
+              <path d="M45 42 Q68 48 66 62" stroke="#C93B2B" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Left arm hanging -->
+              <line x1="45" y1="42" x2="24" y2="58" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+              <!-- Legs -->
+              <line x1="45" y1="74" x2="30" y2="105" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+              <line x1="45" y1="74" x2="60" y2="105" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+              <!-- Thought bubbles -->
+              <circle cx="72" cy="30" r="4" fill="rgba(201,59,43,0.2)" stroke="#C93B2B" stroke-width="1.5"/>
+              <circle cx="80" cy="18" r="6" fill="rgba(201,59,43,0.2)" stroke="#C93B2B" stroke-width="1.5"/>
+              <text x="75" y="22" font-family="monospace" font-size="7" fill="#C93B2B">?!</text>
+            </svg>
+          </div>
+          <div class="section-badge">
+            <span class="badge-index">02</span>
+            <span class="badge-title">SELECTED WORKS &amp; SPECIMENS</span>
+          </div>
+          <p class="section-header-meta">INTERACTIVE ARCHITECTURES &bull; ACCESSIBILITY VISION &bull; LIVE SPECS</p>
+        </div>
+      </div>
+
+      <div class="carousel-outer" id="carouselOuter">
+        <div class="carousel-track" id="carouselTrack">
+
+          <!-- Project 01: Uni-Sign -->
+          <article class="project-slide-card" data-accent-color="#C93B2B" data-shader-mode="gestures">
+            <div class="slide-inner">
+              <div class="slide-meta-row">
+                <span class="project-number">01 // ASSISTIVE VISION &amp; AI</span>
+                <div class="project-tags">
+                  <span class="tag">REACT 19</span>
+                  <span class="tag">VITE</span>
+                  <span class="tag">MEDIAPIPE</span>
+                  <span class="tag">WEB SPEECH API</span>
+                  <span class="tag">JAVASCRIPT</span>
+                </div>
+              </div>
+
+              <div class="slide-body">
+                <h3 class="project-title">
+                  Uni-Sign &mdash; <em>Sign Language</em> Recognition &amp; Speech Synthesis
+                  <span class="project-arrow">&nearr;</span>
+                </h3>
+                
+                <p class="project-desc">
+                  Engineered a real-time assistive accessibility web app converting Indian Sign Language (ISL) gestures to text and speech. Integrated Google MediaPipe Hands/Pose models for spatial tracking. Implemented custom gesture classification and automated audio playback to bridge communication gaps.
+                </p>
+
+                <div class="project-tech-badges">
+                  <div class="tech-cell">
+                    <span class="cell-label">TRACKING PIPELINE</span>
+                    <span class="cell-val">21 3D Hand Landmarks @ 60 FPS</span>
+                  </div>
+                  <div class="tech-cell">
+                    <span class="cell-label">AUDIO SYNTHESIS</span>
+                    <span class="cell-val">Native Web Speech API Engine</span>
+                  </div>
+                  <div class="tech-cell">
+                    <span class="cell-label">ARCHITECTURE</span>
+                    <span class="cell-val">React 19 + Concurrent Mode + Vite</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Wireframe Sandbox -->
+              <div class="project-preview-box">
+                <div class="preview-backdrop" style="background: radial-gradient(circle at center, rgba(201, 59, 43, 0.12), transparent 70%);"></div>
+                <div class="wireframe-hand-visual">
+                  <div class="hand-node n1"></div>
+                  <div class="hand-node n2"></div>
+                  <div class="hand-node n3"></div>
+                  <div class="hand-node n4"></div>
+                  <div class="hand-node n5"></div>
+                  <div class="hand-link l1"></div>
+                  <div class="hand-link l2"></div>
+                  <div class="hand-link l3"></div>
+                  <div class="radar-scan"></div>
+                </div>
+                <div class="preview-meta">
+                  <span>MODEL: MEDIAPIPE MULTI-HAND</span>
+                  <span>STATE: REALTIME RECOGNITION</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Interactive Developer Portfolio -->
+          <article class="project-slide-card" data-accent-color="#0F4C81" data-shader-mode="portfolio">
+            <div class="slide-inner">
+              <div class="slide-meta-row">
+                <span class="project-number">02 // CREATIVE ENGINEERING</span>
+                <div class="project-tags">
+                  <span class="tag">HTML5</span>
+                  <span class="tag">CSS3</span>
+                  <span class="tag">JAVASCRIPT</span>
+                  <span class="tag">RESPONSIVE DESIGN</span>
+                </div>
+              </div>
+
+              <div class="slide-body">
+                <h3 class="project-title">
+                  Interactive <em>Developer</em> Portfolio
+                  <span class="project-arrow">&nearr;</span>
+                </h3>
+                
+                <p class="project-desc">
+                  Built a responsive web portfolio featuring custom CSS grid/flexbox layouts and interactive DOM animations following modern web standards. Engineered with modular architecture, GSAP scroll orchestration, and Lenis smooth inertial scrolling.
+                </p>
+
+                <div class="project-tech-badges">
+                  <div class="tech-cell">
+                    <span class="cell-label">TYPOGRAPHY</span>
+                    <span class="cell-val">Playfair Display &bull; Jakarta Sans</span>
+                  </div>
+                  <div class="tech-cell">
+                    <span class="cell-label">LAYOUT ENGINE</span>
+                    <span class="cell-val">CSS Grid + Flexbox Modern Spec</span>
+                  </div>
+                  <div class="tech-cell">
+                    <span class="cell-label">PERFORMANCE</span>
+                    <span class="cell-val">100 Lighthouse Target Score</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Wireframe Sandbox -->
+              <div class="project-preview-box">
+                <div class="preview-backdrop" style="background: radial-gradient(circle at center, rgba(15, 76, 129, 0.12), transparent 70%);"></div>
+                <div class="wireframe-ui-visual">
+                  <div class="ui-mesh-box b1"></div>
+                  <div class="ui-mesh-box b2"></div>
+                  <div class="ui-mesh-box b3"></div>
+                  <div class="ui-vector-circle"></div>
+                </div>
+                <div class="preview-meta">
+                  <span>STANDARDS: W3C / SEMANTIC DOM</span>
+                  <span>STYLE: MODERN EDITORIAL</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4. CONTACT & INTERACTIVE CONTACT BOX SECTION -->
+    <section id="contact" class="contact-section">
+      <div class="contact-inner">
+
+        <!-- STICKER: Running stickman toward contact -->
+        <div class="sticker sticker-runner" aria-hidden="true">
+          <svg viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Head -->
+            <circle cx="62" cy="14" r="11" stroke="#C93B2B" stroke-width="3" fill="rgba(201,59,43,0.08)"/>
+            <!-- Body leaning forward -->
+            <line x1="62" y1="25" x2="52" y2="65" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+            <!-- Arms swinging (running) -->
+            <line x1="58" y1="38" x2="34" y2="30" stroke="#C93B2B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="58" y1="42" x2="78" y2="55" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+            <!-- Running legs -->
+            <line x1="52" y1="65" x2="30" y2="90" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+            <line x1="52" y1="65" x2="68" y2="82" stroke="#C93B2B" stroke-width="3" stroke-linecap="round"/>
+            <!-- Feet -->
+            <line x1="30" y1="90" x2="14" y2="90" stroke="#121316" stroke-width="3" stroke-linecap="round"/>
+            <line x1="68" y1="82" x2="80" y2="95" stroke="#C93B2B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="sticker-bubble sticker-bubble-left">Let's talk! →</div>
+        </div>
+        <div class="section-badge">
+          <span class="badge-index">03</span>
+          <span class="badge-title">COMMUNICATION &amp; CORRESPONDENCE</span>
+        </div>
+
+        <div class="contact-headline-wrap">
+          <span class="contact-sub">// HAVE A QUESTION, OPPORTUNITY OR IDEA?</span>
+          <h2 class="contact-huge-title">
+            Let’s Create <br />
+            <span class="text-accent underline-effect"><em>Something Unreal</em></span>
+          </h2>
+        </div>
+
+        <!-- High-End Editorial Contact Box / Form -->
+        <div class="contact-box-container" id="contactBox">
+          <div class="contact-box-card">
+            <div class="contact-box-header">
+              <div class="box-badge-pill">
+                <span class="status-indicator"></span> DIRECT TRANSMISSION
+              </div>
+              <h3 class="contact-box-title">Start a <em>Conversation</em></h3>
+              <p class="contact-box-sub">
+                Drop your thoughts, ideas, or project scopes directly below. I reply within 24 hours.
+              </p>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="senderName" class="form-label">// YOUR NAME</label>
+                  <input type="text" id="senderName" class="form-input" placeholder="e.g. Eleanor Vance" required />
+                </div>
+                <div class="form-group">
+                  <label for="senderEmail" class="form-label">// YOUR EMAIL</label>
+                  <input type="email" id="senderEmail" class="form-input" placeholder="e.g. eleanor@studio.design" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">// NATURE OF INQUIRY</label>
+                <div class="inquiry-tags">
+                  <button type="button" class="inquiry-chip active" data-type="Collaboration">Collaboration</button>
+                  <button type="button" class="inquiry-chip" data-type="Internship / Role">Internship / Role</button>
+                  <button type="button" class="inquiry-chip" data-type="Open Source">Open Source</button>
+                  <button type="button" class="inquiry-chip" data-type="Just Saying Hi">Saying Hi &para;</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage" class="form-label">// MESSAGE / SCOPE</label>
+                <textarea id="senderMessage" rows="4" class="form-textarea" placeholder="Tell me about what you are building, experimenting with, or looking to collaborate on..." required></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="submit-contact-btn">
+                  <span class="btn-submit-text">DISPATCH MESSAGE</span>
+                  <span class="btn-arrow-icon">&rarr;</span>
+                </button>
+                <span class="form-feedback-note" id="formFeedbackNote">Pressing dispatch opens your native client pre-filled.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Direct Email CTA Button -->
+        <div class="contact-action-box">
+          <a href="mailto:ujjwalgupta2160@gmail.com" class="magnetic-cta-button">
+            <span class="cta-pulse-glow"></span>
+            <span class="cta-text">ujjwalgupta2160@gmail.com</span>
+            <span class="cta-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="contact-meta-grid">
+          <div class="meta-col">
+            <span class="meta-title">// PRIMARY DIRECT EMAIL</span>
+            <p><a href="mailto:ujjwalgupta2160@gmail.com" class="meta-link">ujjwalgupta2160@gmail.com</a></p>
+          </div>
+          <div class="meta-col">
+            <span class="meta-title">// CURRENT LOCATION &amp; SCHOLARSHIP</span>
+            <p>Newton School of Technology, Pune &bull; Computer Science &amp; AI</p>
+          </div>
+          <div class="meta-col">
+            <span class="meta-title">// SOCIAL SIGNALS</span>
+            <div class="social-links">
+              <!-- GitHub -->
+              <a href="https://github.com/ujjwalgupta2160" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                <span>GITHUB</span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com/in/ujjwal-gupta-59076a439" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <span>LINKEDIN</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimalist Ultra-Modern Footer Row -->
+        <footer class="site-footer">
+          <div class="footer-copy">
+            <span>&copy; 2026 UJJWAL GUPTA. MODERN EDITORIAL ARCHITECTURE.</span>
+          </div>
+          <div class="footer-center">
+            <span class="dot-live"></span> PLAYFAIR DISPLAY &bull; PLUS JAKARTA SANS &bull; THREE.JS
+          </div>
+          <div class="footer-top-btn">
+            <a href="#hero" class="back-to-top">
+              <span>RETURN TO APEX</span>
+              <span class="top-arrow">&uarr;</span>
+            </a>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modular Scripts -->
+  <script src="./js/animations.js"></script>
+  <script src="./js/intro.js"></script>
+  <script src="./js/main.js"></script>
+
+</body>
+</html>

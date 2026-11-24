@@ -1,14 +1,6 @@
 # Ujjwal Gupta — The Modern Editorial Portfolio
 
-A high-end agency editorial personal portfolio engineered with fluid WebGL graphics, GPU-accelerated shaders, and physics-based interactions heavily inspired by **[by-kin.com](https://by-kin.com)**, **[lusion.co](https://lusion.co)**, and luxury editorial design studios.
-
----
-
-## 🌾 Tactile Texture & Grain (Inspired by by-kin.com)
-
-- **Tactile Architectural Paper Noise**: An ultra-fine procedural fractal noise overlay (`mix-blend-mode: multiply`) applied across the entire viewport.
-- **Physical Materiality**: Replicates the physical tactile quality of architectural paper, concrete, and fine print, breaking digital banding and adding analog depth.
-- **Organic Micro-Jitter Animation**: Runs an 8-step kinetic film stock jitter (`@keyframes kinGrainJitter`) to give the page a subtle, living texture, with automatic respect for `prefers-reduced-motion`.
+A high-end agency editorial personal portfolio engineered
 
 ---
 
@@ -20,7 +12,7 @@ A high-end agency editorial personal portfolio engineered with fluid WebGL graph
   - Triggers dual editorial split-curtains that slide out left and right in opposite directions (`power4.inOut`).
 
 - **Cinematic Ambient Background Audio (Mixkit & Web Audio Engine)**:
-  - **Mixkit Integration**: Pre-configured to play curated ambient cinematic tracks (e.g. from [mixkit.co](https://mixkit.co/free-stock-music/ambient/)). Place your downloaded ambient track as `./audio/ambient.mp3`.
+  - **Mixkit Integration**: Pre-configured to play curated ambient cinematic tracks
   - **Zero-Failure Fallback**: If an audio file is absent or blocked by CORS/network policies, the site automatically activates a lush, procedural multi-harmonic ambient soundscape synthesized via the native **Web Audio API** (warm low-frequency pad + fifth harmonics + slow breathing LFO filter modulation).
   - **Equalizer Controls**: Interactive sound player toggle pill in the intro screen and the global site header (`SOUND ON / SOUND MUTED`) with animated audio wave bars.
 
@@ -64,7 +56,7 @@ The Notable Achievements & Milestones section features a dedicated **dynamic com
    - Active open-source enthusiast and **Hacktoberfest** contributor learning through community code reviews.
 
 3. **Notable Achievements**:
-   - **ICPC Competitor Card**: $O(N \log N)$ C++ algorithmic problem-solving in the preliminary round.
+   - **ICPC Competitor Card**: $O(N \log N)$ python algorithmic problem-solving in the preliminary round.
    - **Top Tier Aspirant Card**: Qualification of premier National Engineering Entrances (**JEE Main**, **COMEDK**, **VITEEE**).
 
 4. **Featured Projects**:

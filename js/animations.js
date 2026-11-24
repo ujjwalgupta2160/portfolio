@@ -42,33 +42,45 @@ class MotionOrchestrator {
     gsap.ticker.lagSmoothing(0);
   }
 
-  // 2. Hero Headline Mouse Tilt & Parallax
+  // 2. Hero Headline Mouse Tilt & Parallax (60fps GPU-composited with quickTo)
   initHeroInteractions() {
     const heroTitle = document.getElementById('heroTitle');
+    const heroSection = document.getElementById('hero');
     const titleLines = document.querySelectorAll('.hero-title-line');
 
-    if (!heroTitle) return;
+    if (!heroTitle || typeof gsap === 'undefined') return;
 
-    // Fluid Mouse Tilt on Headline
-    window.addEventListener('mousemove', (e) => {
-      const xPercent = (e.clientX / window.innerWidth - 0.5) * 2;
-      const yPercent = (e.clientY / window.innerHeight - 0.5) * 2;
+    // Pre-allocate gsap.quickTo setters for zero-allocation 60-120fps mouse tracking
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHover && titleLines.length > 0) {
+      const setters = Array.from(titleLines).map((line) => ({
+        speed: parseFloat(line.getAttribute('data-speed')) || 0.3,
+        xTo: gsap.quickTo(line, 'x', { duration: 0.6, ease: 'power2.out' }),
+        yTo: gsap.quickTo(line, 'y', { duration: 0.6, ease: 'power2.out' })
+      }));
 
-      titleLines.forEach((line) => {
-        const speed = parseFloat(line.getAttribute('data-speed')) || 0.3;
-        gsap.to(line, {
-          x: xPercent * 28 * speed,
-          y: yPercent * 16 * speed,
-          rotateX: -yPercent * 9 * speed,
-          rotateY: xPercent * 14 * speed,
-          duration: 0.8,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
-      });
-    });
+      let rafPending = false;
+      let lastX = 0;
+      let lastY = 0;
 
-    // Scroll-triggered Hero Exit Parallax
+      window.addEventListener('mousemove', (e) => {
+        if (heroSection && window.scrollY > heroSection.offsetHeight) return;
+        lastX = (e.clientX / window.innerWidth - 0.5) * 2;
+        lastY = (e.clientY / window.innerHeight - 0.5) * 2;
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(() => {
+            setters.forEach(({ speed, xTo, yTo }) => {
+              xTo(lastX * 24 * speed);
+              yTo(lastY * 14 * speed);
+            });
+            rafPending = false;
+          });
+        }
+      }, { passive: true });
+    }
+
+    // Scroll-triggered Hero Exit Parallax (GPU-only transform + opacity, no scale re-rasterization)
     gsap.to('.hero-title', {
       scrollTrigger: {
         trigger: '#hero',
@@ -76,9 +88,9 @@ class MotionOrchestrator {
         end: 'bottom top',
         scrub: true
       },
-      y: 160,
+      y: 120,
       opacity: 0.15,
-      scale: 0.94,
+      force3D: true,
       ease: 'none'
     });
 
@@ -89,113 +101,119 @@ class MotionOrchestrator {
         end: 'bottom top',
         scrub: true
       },
-      y: 90,
+      y: 70,
       opacity: 0.2,
+      force3D: true,
       ease: 'none'
     });
 
-    gsap.to('.hero-bottom-grid', {
-      scrollTrigger: {
-        trigger: '#hero',
-        start: 'center top',
-        end: 'bottom top',
-        scrub: true
-      },
-      y: 100,
-      opacity: 0,
-      ease: 'none'
-    });
+    if (document.querySelector('.hero-featured-media-card')) {
+      gsap.to('.hero-featured-media-card', {
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'center top',
+          end: 'bottom top',
+          scrub: true
+        },
+        y: 50,
+        opacity: 0.85,
+        force3D: true,
+        ease: 'none'
+      });
+    }
   }
 
-  // 3. ScrollTrigger Reveals for About and Typography
+  // 3. ScrollTrigger Reveals for About and Typography (play once, GPU-composited)
   initScrollTriggers() {
-    // Reveal Headlines
+    if (typeof gsap === 'undefined') return;
+
     const revealHeadlines = document.querySelectorAll('.reveal-text');
     revealHeadlines.forEach((headline) => {
       gsap.from(headline, {
         scrollTrigger: {
           trigger: headline,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
+          start: 'top 88%',
+          toggleActions: 'play none none none'
         },
-        y: 60,
+        y: 45,
         opacity: 0,
-        duration: 1.2,
+        duration: 0.85,
+        force3D: true,
         ease: 'power3.out'
       });
     });
 
-    // Reveal Paragraphs
     const revealPs = document.querySelectorAll('.reveal-p');
     revealPs.forEach((p, idx) => {
       gsap.from(p, {
         scrollTrigger: {
           trigger: p,
-          start: 'top 88%',
-          toggleActions: 'play none none reverse'
+          start: 'top 90%',
+          toggleActions: 'play none none none'
         },
-        y: 40,
+        y: 30,
         opacity: 0,
-        duration: 1,
-        delay: idx * 0.15,
+        duration: 0.75,
+        delay: Math.min(idx * 0.1, 0.3),
+        force3D: true,
         ease: 'power3.out'
       });
     });
 
-    // Tech Stack Items
     gsap.from('.stack-item', {
       scrollTrigger: {
         trigger: '.tech-stack-row',
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
+        start: 'top 88%',
+        toggleActions: 'play none none none'
       },
-      y: 30,
+      y: 25,
       opacity: 0,
       stagger: 0.1,
-      duration: 0.8,
+      duration: 0.7,
+      force3D: true,
       ease: 'power2.out'
     });
 
-    // Project Slide Cards Reveal
     const projectCards = document.querySelectorAll('.project-slide-card');
     projectCards.forEach((card, idx) => {
       gsap.from(card, {
         scrollTrigger: {
           trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
+          start: 'top 88%',
+          toggleActions: 'play none none none'
         },
-        y: 80,
+        y: 50,
         opacity: 0,
-        duration: 1.1,
-        delay: idx * 0.1,
+        duration: 0.8,
+        delay: Math.min(idx * 0.08, 0.25),
+        force3D: true,
         ease: 'power3.out'
       });
     });
 
-    // Contact Headline Reveal
     gsap.from('.contact-huge-title', {
       scrollTrigger: {
         trigger: '.contact-section',
-        start: 'top 75%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 90,
-      opacity: 0,
-      duration: 1.3,
-      ease: 'power4.out'
-    });
-
-    // Contact Box Card Reveal
-    gsap.from('.contact-box-card', {
-      scrollTrigger: {
-        trigger: '.contact-box-container',
         start: 'top 80%',
-        toggleActions: 'play none none reverse'
+        toggleActions: 'play none none none'
       },
       y: 60,
       opacity: 0,
-      duration: 1.1,
+      duration: 0.9,
+      force3D: true,
+      ease: 'power4.out'
+    });
+
+    gsap.from('.contact-box-card', {
+      scrollTrigger: {
+        trigger: '.contact-box-container',
+        start: 'top 85%',
+        toggleActions: 'play none none none'
+      },
+      y: 45,
+      opacity: 0,
+      duration: 0.85,
+      force3D: true,
       ease: 'power3.out'
     });
   }

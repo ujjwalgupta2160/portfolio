@@ -115,7 +115,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const terminalOutput = document.getElementById('terminalOutput');
   const copyCodeBtn = document.getElementById('copyCodeBtn');
   const runCodeBtn = document.getElementById('runCodeBtn');
-  let currentActiveTab = 'icpc';
+  const activeTabEl = document.querySelector('.terminal-tab.active');
+  let currentActiveTab = activeTabEl ? activeTabEl.getAttribute('data-tab') : 'python';
 
   terminalTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -130,32 +131,60 @@ document.addEventListener('DOMContentLoaded', () => {
       if (targetBlock) targetBlock.classList.add('active');
 
       if (terminalOutput) {
+        const cleanParts = tab.textContent.replace(/\s+/g, ' ').trim().split(' ');
+        const fileName = cleanParts[1] || tabId;
         terminalOutput.innerHTML = `
           <div class="console-prompt">
-            <span class="prompt-arrow">&gt;</span> <span class="console-log-text">Switched buffer to <strong>${tab.textContent.trim().split(' ')[1] || tabId}</strong>. Ready.</span>
+            <span class="prompt-arrow">&gt;</span> <span class="console-log-text">Switched buffer to <strong>${fileName}</strong>. Ready.</span>
           </div>`;
       }
     });
   });
 
-  // Copy Code to Clipboard
+  // Copy Code to Clipboard (with file:// fallback)
   if (copyCodeBtn) {
+    const showCopiedState = () => {
+      const copyTextEl = copyCodeBtn.querySelector('.copy-text');
+      if (!copyTextEl) return;
+      const originalText = copyTextEl.textContent;
+      copyTextEl.textContent = 'COPIED! ✔';
+      copyCodeBtn.style.color = 'var(--color-accent)';
+      setTimeout(() => {
+        copyTextEl.textContent = originalText;
+        copyCodeBtn.style.color = '';
+      }, 2000);
+    };
+
     copyCodeBtn.addEventListener('click', () => {
       const activeBlock = document.getElementById(`tabContent-${currentActiveTab}`);
-      if (activeBlock) {
-        navigator.clipboard.writeText(activeBlock.innerText).then(() => {
-          const originalText = copyCodeBtn.querySelector('.copy-text').textContent;
-          copyCodeBtn.querySelector('.copy-text').textContent = 'COPIED! ✔';
-          copyCodeBtn.style.color = 'var(--color-accent)';
-          setTimeout(() => {
-            copyCodeBtn.querySelector('.copy-text').textContent = originalText;
-            copyCodeBtn.style.color = '';
-          }, 2000);
-        }).catch(() => {
-          copyCodeBtn.querySelector('.copy-text').textContent = 'COPIED';
+      if (!activeBlock) return;
+      const text = activeBlock.innerText;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopiedState).catch(() => {
+          fallbackCopy(text);
+          showCopiedState();
         });
+      } else {
+        fallbackCopy(text);
+        showCopiedState();
       }
     });
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      // ignore
+    }
+    document.body.removeChild(ta);
   }
 
   // Run Code Simulation
@@ -165,38 +194,38 @@ document.addEventListener('DOMContentLoaded', () => {
       runCodeBtn.innerHTML = `<span class="run-icon spinning">&cir;</span> <span class="run-text">EXECUTING...</span>`;
       terminalOutput.innerHTML = `
         <div class="console-prompt">
-          <span class="prompt-arrow">&gt;</span> <span class="console-log-text console-executing">Compiling &amp; linking sandbox target [${currentActiveTab}]...</span>
+          <span class="prompt-arrow">&gt;</span> <span class="console-log-text console-executing">Executing sandbox target [${currentActiveTab}]...</span>
         </div>`;
 
       setTimeout(() => {
         let outputLog = '';
-        if (currentActiveTab === 'icpc') {
+        if (currentActiveTab === 'python') {
+          outputLog = `
+            <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[PYTHON 3.12] python3 model_pipeline.py --stream webcam_feed --models mediapipe_vision speech_synthesizer</span></div>
+            <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[CORE] Initializing pipeline on stream: webcam_feed</span></div>
+            <div class="console-prompt"><span class="prompt-arrow success">&check;</span> <span class="console-log-text text-success">[INFERENCE] mediapipe_vision -&gt; Gesture #04 (ISL) (conf: 99.4%, 9.8ms)</span></div>
+            <div class="console-prompt"><span class="prompt-arrow accent">&bull;</span> <span class="console-log-text text-accent">[CLI] Dispatched result to Web Speech &amp; terminal interfaces successfully.</span></div>
+          `;
+        } else if (currentActiveTab === 'icpc') {
           outputLog = `
             <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[CLANG++ 17.0.6] -O3 -std=c++20 icpc_dijkstra.cpp &mdash; Build 0 errors, 0 warnings (11ms)</span></div>
             <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[TEST RUNNER] Running on 12 randomized graph vectors (V=100,000, E=250,000)...</span></div>
             <div class="console-prompt"><span class="prompt-arrow success">&check;</span> <span class="console-log-text text-success">Test Case 01..12: PASS [Fast I/O &bull; Memory: 2.18 MB &bull; Elapsed: 0.014s]</span></div>
             <div class="console-prompt"><span class="prompt-arrow accent">&bull;</span> <span class="console-log-text text-accent">VERDICT: ACCEPTED (AC) &bull; TIME: 14ms &bull; RANK: TOP 1% PRELIMINARY</span></div>
           `;
-        } else if (currentActiveTab === 'vision') {
-          outputLog = `
-            <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[MEDIAPIPE] Initialized MultiHand ML graph on WebGL backend</span></div>
-            <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[VIDEO STREAM] 1280x720 @ 60.0 FPS &bull; Low-latency tracking</span></div>
-            <div class="console-prompt"><span class="prompt-arrow success">&check;</span> <span class="console-log-text text-success">Tracking Hand_0: 21 3D Spatial Landmarks (Confidence: 99.4%)</span></div>
-            <div class="console-prompt"><span class="prompt-arrow accent">&bull;</span> <span class="console-log-text text-accent">GESTURE DETECTED: ISL Gesture #04 &rarr; Dispatched to Web Speech Synthesis API</span></div>
-          `;
         } else {
           outputLog = `
-            <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[SYS_DIAGNOSTICS] Hardware &amp; runtime check complete.</span></div>
-            <div class="console-prompt"><span class="prompt-arrow success">&check;</span> <span class="console-log-text text-success">Lighthouse Metrics: Performance 100 &bull; Accessibility 100 &bull; Best Practices 100</span></div>
-            <div class="console-prompt"><span class="prompt-arrow success">&check;</span> <span class="console-log-text text-success">Network Latency: 14ms &bull; Memory Profile: Clean (Zero leaks)</span></div>
-            <div class="console-prompt"><span class="prompt-arrow accent">&bull;</span> <span class="console-log-text text-accent">ALL SYSTEMS GO &bull; UJJWAL GUPTA READY FOR HIGH-IMPACT ROLES</span></div>
+            <div class="console-prompt"><span class="prompt-arrow">&gt;</span> <span class="console-log-text">[CLI TOOLKIT] bash cli_tools.sh &mdash; NST Pune Environment Diagnostics</span></div>
+            <div class="console-prompt"><span class="prompt-arrow success">&check;</span> <span class="console-log-text text-success">PRIMARY: Python 3.12 | SECONDARY: C++20 | WEB: HTML5 &bull; CSS3 &bull; JS</span></div>
+            <div class="console-prompt"><span class="prompt-arrow success">&check;</span> <span class="console-log-text text-success">MODELS: MediaPipe Hands &bull; Foundation LLMs &bull; Speech APIs</span></div>
+            <div class="console-prompt"><span class="prompt-arrow accent">&bull;</span> <span class="console-log-text text-accent">STATUS: HEALTHY &bull; 60 FPS NOMINAL &bull; READY FOR COLLABORATION</span></div>
           `;
         }
 
         terminalOutput.innerHTML = outputLog;
         runCodeBtn.disabled = false;
         runCodeBtn.innerHTML = `<span class="run-icon">&rtrif;</span> <span class="run-text">RUN BINARY</span>`;
-      }, 700);
+      }, 450);
     });
   }
 

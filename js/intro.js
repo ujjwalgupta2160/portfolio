@@ -256,9 +256,20 @@ class SlidingIntro {
     if (this.hasEntered) return;
     this.hasEntered = true;
 
+    // Immediately let clicks pass through to the page underneath
+    if (this.introScreen) {
+      this.introScreen.style.pointerEvents = 'none';
+    }
+
     // Start background soundtrack on user gesture
     if (withAudio && window.ambientSound) {
       window.ambientSound.start();
+    }
+
+    if (typeof gsap === 'undefined') {
+      if (this.introScreen) this.introScreen.style.display = 'none';
+      if (window.motionOrchestrator?.lenis) window.motionOrchestrator.lenis.start();
+      return;
     }
 
     const tl = gsap.timeline({

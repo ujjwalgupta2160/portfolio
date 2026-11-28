@@ -2896,3 +2896,165 @@ html.lenis, html.lenis body {
     padding: 1.5rem;
   }
 }
+
+/* ==========================================================================
+   CERTIFICATES SECTION
+   ========================================================================== */
+.cert-section {
+  padding: 5.5rem 2rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.75rem;
+  margin-top: 3rem;
+}
+
+.cert-card {
+  background: #FAF8F5;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+.cert-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cert-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.cert-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.cert-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+.cert-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   WorldQuant Cert image cards + Codeforces card
+   ========================================================= */
+.cert-card-img {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cert-card-img .cert-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px 20px 0 0;
+  object-fit: cover;
+  max-height: 220px;
+}
+
+.cert-card-img .cert-card-top,
+.cert-card-img .cert-title,
+.cert-card-img .cert-desc {
+  padding: 0 1.5rem;
+}
+
+.cert-card-img .cert-card-top {
+  padding-top: 1.25rem;
+}
+
+.cert-card-img .cert-desc {
+  padding-bottom: 1.5rem;
+}
+
+/* Codeforces card */
+.cert-card-cf {
+  background: linear-gradient(135deg, #0f1117 0%, #1a1f2e 100%);
+  border-color: #1f8ef1;
+  color: #e8eaf0;
+}
+
+.cert-card-cf .cert-title {
+  color: #fff;
+}
+
+.cert-card-cf .cert-desc {
+  color: rgba(232,234,240,0.75);
+}
+
+.cert-card-cf .cert-card-top .sai-task-id {
+  color: #1f8ef1;
+  border-color: rgba(31,142,241,0.4);
+}
+
+.cert-card-cf .cert-issuer {
+  color: rgba(232,234,240,0.6);
+}
+
+.cf-rank-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cf-handle {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f8ef1;
+  letter-spacing: 0.03em;
+}
+
+.cf-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(31,142,241,0.15);
+  color: #1f8ef1;
+  border: 1px solid rgba(31,142,241,0.4);
+  border-radius: 999px;
+  padding: 0.2em 0.75em;
+}
+
+.cert-card-cf .btn-primary-pill {
+  background: #1f8ef1;
+  color: #fff;
+  border-color: #1f8ef1;
+}
+
+.cert-card-cf .btn-primary-pill:hover {
+  background: #0d7de0;
+  border-color: #0d7de0;
+}

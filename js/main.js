@@ -29,42 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateTelemetry();
   setInterval(updateTelemetry, 1000);
 
-  // 3. Web Audio Micro-Haptic Click Generator
-  let audioCtx = null;
-  const playClickSound = (freq = 800, duration = 0.04) => {
-    try {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + duration);
-
-      gain.gain.setValueAtTime(0.015, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch {
-      // Audio context may be restricted by autoplay policy until user gesture
-    }
-  };
-
-  // Attach micro-sound to interactive elements
-  document.querySelectorAll('.nav-link, .tag, .inquiry-chip').forEach((el) => {
-    el.addEventListener('mouseenter', () => playClickSound(1200, 0.03));
-    el.addEventListener('click', () => playClickSound(600, 0.06));
-  });
-
-  // 4. Interactive Contact Box Logic
+  // 3. Interactive Contact Box Logic
   const contactForm = document.getElementById('contactForm');
   const inquiryChips = document.querySelectorAll('.inquiry-chip');
   let selectedInquiry = 'Collaboration';

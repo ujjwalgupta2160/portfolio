@@ -3058,3 +3058,20 @@ html.lenis, html.lenis body {
   background: #0d7de0;
   border-color: #0d7de0;
 }
+
+/* Live demo link highlight in signature grid footer */
+.signature-link.live-link {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.signature-link.live-link:hover {
+  opacity: 0.85;
+}

@@ -1,78 +1,13 @@
-# Ujjwal Gupta — The Modern Editorial Portfolio
+# Ujjwal Gupta — Developer Portfolio
 
-A high-end agency editorial personal portfolio engineered
+> **Live Site →** **[portfolio-ujjwal-76.vercel.app](https://portfolio-ujjwal-76.vercel.app/)**  
+> GitHub Pages mirror → [ujjwalgupta2160.github.io/portfolio](https://ujjwalgupta2160.github.io/portfolio/)
 
----
-
-## 🚪 Cinematic Sliding Intro & Ambient Sound Engine
-
-- **Keyboard & Button Entry**:
-  - Press the **`[Enter ↵]` key** on your keyboard or click the magnetic **"ENTER THE FOLIO &rarr;"** button to enter.
-  - Features an intuitive key indicator badge (`[ ENTER ↵ ]`) and a **"SKIP INTRO &rarr;"** bypass button.
-  - Triggers dual editorial split-curtains that slide out left and right in opposite directions (`power4.inOut`).
-
-- **Cinematic Ambient Background Audio (Mixkit & Web Audio Engine)**:
-  - **Mixkit Integration**: Pre-configured to play curated ambient cinematic tracks
-  - **Zero-Failure Fallback**: If an audio file is absent or blocked by CORS/network policies, the site automatically activates a lush, procedural multi-harmonic ambient soundscape synthesized via the native **Web Audio API** (warm low-frequency pad + fifth harmonics + slow breathing LFO filter modulation).
-  - **Equalizer Controls**: Interactive sound player toggle pill in the intro screen and the global site header (`SOUND ON / SOUND MUTED`) with animated audio wave bars.
-
----
-
-## 🏆 Notable Achievements & Milestones with Dynamic Background
-
-The Notable Achievements & Milestones section features a dedicated **dynamic computational background animation**:
-- **Real-Time Algorithmic Graph Canvas**: Floating nodes computing and dynamically drawing Euclidean distance edges in real-time, representing ICPC graph algorithms and computational geometry.
-- **Mouse Proximity Repulsion**: Moving the mouse over the achievements section repels and dynamically re-wires the node network.
-- **3D WebGL Matrix Transmutation**: Scrolling into the section signals the Three.js scene to transmute the 3D core into an algorithmic crystalline wireframe mode (`#0F4C81` Prussian Blue).
-- **Corner Vector Ornaments**: Interactive graph topology and radial coordinate ornaments on the ICPC and National Entrances cards.
-
----
-
-## 🏛️ The Modern Editorial Design System (Light Theme)
-
-| Ratio | Role | Palette & Hex | Implementation |
-|---|---|---|---|
-| **60%** | **Dominant Base** | Warm Alabaster / Ivory (`#FBFBF9`, `#FFFFFF`) | WebGL canvas clearing, spacious editorial margins, card surfaces |
-| **30%** | **Secondary Structure** | Deep Charcoal Noir (`#121316`) & Warm Slate (`#5C6068`) | High-contrast typography, hairline borders, wireframe geometry |
-| **10%** | **Accent Catalyst** | Refined Venetian Crimson (`#C93B2B`) | Interactive cursor dot, magnetic buttons, highlight accents, hover states |
-
-### ✒️ High-End Agency Typography Pairing
-
-- **Headings**: **`Playfair Display`** — High-contrast luxury serif with deliberate italicized accent words (*Gupta*, *Creative*, *Algorithmic*, *Achievements*, *Sign Language*, *Conversation*) for an expensive, designer touch.
-- **Body & Interface**: **`Plus Jakarta Sans`** — Geometric sans-serif balancing the serif with clean legibility across screens.
-- **Telemetry & Technical**: **`JetBrains Mono`** — Monospace precision for engineering tags and coordinates.
-
----
-
-## ⚡ Portfolio Content & Architecture
-
-1. **Hero Section**:
-   - Massive editorial headline: **Ujjwal *Gupta*.** with real-time 3D tilt and mouse distortion.
-   - Sub-headline: ***Creative* Developer & *Algorithmic* Problem Solver**.
-   - Pearlescent 3D WebGL core on a warm ivory canvas with subtle orbiting particles.
-
-2. **About & Journey (Asymmetric Editorial Layout)**:
-   - First-year CS student at **Newton School of Technology, Pune**, currently in an intense exploratory phase.
-   - Active open-source enthusiast and **Hacktoberfest** contributor learning through community code reviews.
-
-3. **Notable Achievements**:
-   - **ICPC Competitor Card**: $O(N \log N)$ python algorithmic problem-solving in the preliminary round.
-   - **Top Tier Aspirant Card**: Qualification of premier National Engineering Entrances (**JEE Main**, **COMEDK**, **VITEEE**).
-
-4. **Featured Projects**:
-   - **Uni-Sign — *Sign Language* Recognition & Speech Synthesis** (React 19, Vite, MediaPipe, Web Speech API).
-   - **Interactive *Developer* Portfolio** (HTML5, CSS3, JavaScript, Responsive Design).
-
-5. **Interactive Contact Box & Direct Email**:
-   - **Modern Editorial Contact Box**: Interactive direct inquiry form with topic tags (*Collaboration*, *Internship / Role*, *Open Source*, *Saying Hi*), text fields, and instant pre-filled dispatch.
-   - **Massive Typography Email**: Magnetic CTA button for `ujjwalgupta2160@gmail.com`.
-   - **Social Signals**: Minimalist SVG links to GitHub (`github.com/ujjwalgupta2160`) and LinkedIn (`linkedin.com/in/ujjwal-gupta-59076a439`).
+A high-end editorial personal developer portfolio built with semantic HTML5, modern CSS3, and vanilla JavaScript. Designed for public assessment under the S&AI curriculum rubric.
 
 ---
 
 ## 🚀 Quick Start
-
-Run the site using any static web server:
 
 ```bash
 # Option A: Zero-install via npx serve
@@ -81,4 +16,113 @@ npx serve .
 # Option B: Python 3 built-in HTTP server
 python3 -m http.server 8000
 ```
-Open `http://localhost:3000` (or `http://localhost:8000`) in your browser. Press **Enter ↵** to unveil the site!
+
+Open `http://localhost:3000` (or `http://localhost:8000`) in your browser.
+
+---
+
+## 👤 About
+
+**Ujjwal Gupta** · B.Tech Computer Science & AI · Newton School of Technology, Pune · Class of 2029  
+GitHub: [@ujjwalgupta2160](https://github.com/ujjwalgupta2160)  
+LinkedIn: [ujjwal-gupta-59076a439](https://www.linkedin.com/in/ujjwal-gupta-59076a439/)  
+Instagram: [@_ujjwal_0411](https://www.instagram.com/_ujjwal_0411/)  
+Codeforces: [@Ujjwal_thecoder](https://codeforces.com/profile/Ujjwal_thecoder)  
+Email: ujjwalgupta2160@gmail.com
+
+---
+
+## 📋 Sections
+
+| # | Section | Description |
+|---|---------|-------------|
+| 1 | **About Me** | 4-sentence bio — B.Tech CS & AI, NST Pune, Python + C++ focus, target roles |
+| 2 | **Skills** | Categorized tech skills linked to project code (Python, C++, CLI, HTML/CSS, JS) |
+| 3 | **S&AI Open-Source Contributions** | 10 pull requests (R51-T011 → R51-T020) with Task IDs, descriptions & rationale |
+| 4 | **Projects** | 3 featured projects with problem/solution/stack/contribution/repo links |
+| 5 | **Education & Achievements** | B.Tech at NST Pune + verified accomplishments with dates |
+| 6 | **Certificates** | WorldQuant BRAIN Gold & Silver, Codeforces ranking, Hacktoberfest, LinkedIn certs |
+| 7 | **Contact** | Email, GitHub, LinkedIn, Instagram, Codeforces — all verified public links |
+
+---
+
+## 🗂️ Featured Projects
+
+### 1. LLM Playground
+- **Repo:** [ujjwalgupta2160/LLM_playground](https://github.com/ujjwalgupta2160/LLM_playground)
+- **Stack:** JavaScript · LLM Testing
+- **Description:** Interactive sandbox for experimenting with and stress-testing LLM prompts across different model configurations.
+
+### 2. LLM Pipeline Explorer
+- **Repo:** [ujjwalgupta2160/LLM-Pipeline-Explorer](https://github.com/ujjwalgupta2160/LLM-Pipeline-Explorer)
+- **Live Demo:** [llmpipline.vercel.app](https://llmpipline.vercel.app/)
+- **Stack:** HTML5 · CSS3 · JavaScript · LLM Flows
+- **Description:** Lightweight zero-backend browser sandbox modeling sequential prompt-response stages across foundation LLM workflows.
+
+### 3. Perplexity Explorer
+- **Repo:** [ujjwalgupta2160/perplexity-explorer](https://github.com/ujjwalgupta2160/perplexity-explorer)
+- **Stack:** TypeScript · Node.js · Retrieval AI Models
+- **Description:** TypeScript-typed RAG pipeline simulating retrieval-augmented generation: query decomposition, source aggregation, citation-backed responses.
+
+### 4. Developer Portfolio
+- **Repo:** [ujjwalgupta2160/portfolio](https://github.com/ujjwalgupta2160/portfolio)
+- **Live Site:** [portfolio-ujjwal-76.vercel.app](https://portfolio-ujjwal-76.vercel.app/)
+- **Stack:** HTML5 · CSS3 · Vanilla JS
+- **Description:** This portfolio — high-end editorial design with GSAP animations, 60fps motion, WebGL 3D hero, and full rubric compliance.
+
+---
+
+## 🏆 Certificates & Achievements
+
+- **WorldQuant BRAIN — Gold Level** · Certificate of Accomplishment · WorldQuant Challenge®
+- **WorldQuant BRAIN — Silver Level** · Certificate of Accomplishment · WorldQuant Challenge®
+- **Hacktoberfest '26** · Open-source participation · MLH + DEV · NST & ADYPU Pune
+- **Codeforces** · Active competitive programmer · [@Ujjwal_thecoder](https://codeforces.com/profile/Ujjwal_thecoder)
+- LinkedIn Certifications: [View all](https://www.linkedin.com/in/ujjwal-gupta-59076a439/details/certifications/)
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|----------|-------------|
+| **Primary Language** | Python 3 |
+| **Secondary Language** | C++20 (ICPC / Codeforces) |
+| **Web** | HTML5, CSS3, JavaScript (basics) |
+| **CLI & Tooling** | Bash / Zsh, Git, Node.js |
+| **Animation** | GSAP (ScrollTrigger, quickTo, force3D) |
+| **3D / Canvas** | Three.js WebGL |
+| **AI / ML** | Google MediaPipe, Foundation LLMs |
+
+---
+
+## 📁 File Structure
+
+```
+poorfolio2/
+├── index.html              # Main portfolio (single page)
+├── style.css               # All styles (editorial design system)
+├── js/
+│   ├── animations.js       # GSAP 60fps scroll & interaction animations
+│   ├── intro.js            # Cinematic sliding intro (no audio)
+│   └── main.js             # Terminal, clipboard, carousel, nav logic
+├── images/
+│   ├── ujjwal_blazer.jpg   # Profile photo (blazer)
+│   ├── ujjwal_blue_suit.jpg # Profile photo (blue suit)
+│   ├── worldquant_gold.jpg  # WorldQuant BRAIN Gold certificate
+│   └── worldquant_silver.jpg # WorldQuant BRAIN Silver certificate
+├── certificates/
+│   └── HACKTOBERFEST_Ujjwal_Gupta.pdf
+└── Ujjwal_Gupta_Resume.pdf # Downloadable resume
+```
+
+---
+
+## 🌐 Deployment
+
+| Platform | URL |
+|----------|-----|
+| **Vercel (Primary)** | https://portfolio-ujjwal-76.vercel.app/ |
+| **GitHub Pages (Mirror)** | https://ujjwalgupta2160.github.io/portfolio/ |
+
+Both are publicly accessible without authentication — compatible with portfolio submission requirements.

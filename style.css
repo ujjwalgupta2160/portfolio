@@ -2755,3 +2755,144 @@ html.lenis, html.lenis body {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   RUBRIC COMPLIANCE: ABOUT CARD, LINKED SKILLS, PROJECT SPECS & S&AI PRs
+   ========================================================================== */
+.rubric-about-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 2rem 2.4rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 8px 28px rgba(40, 20, 10, 0.04);
+}
+
+.rubric-about-text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--color-text-main);
+  margin-top: 0.75rem;
+}
+
+.skill-proof-link {
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.skill-proof-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.rubric-project-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.rubric-project-details strong {
+  color: var(--color-text-main);
+}
+
+.sai-section {
+  padding: 6rem 2rem;
+  background: #FAF8F5;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sai-pr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.sai-pr-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 1.6rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 4px 18px rgba(40, 20, 10, 0.03);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sai-pr-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+.sai-pr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sai-task-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: rgba(232, 89, 12, 0.1);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.sai-pr-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sai-pr-link:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.sai-pr-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0.15rem 0;
+}
+
+.sai-pr-desc,
+.sai-pr-rationale {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.sai-pr-desc code,
+.sai-pr-rationale code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: rgba(28, 25, 23, 0.05);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .sai-pr-grid {
+    grid-template-columns: 1fr;
+  }
+  .rubric-about-card {
+    padding: 1.5rem;
+  }
+}

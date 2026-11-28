@@ -114,10 +114,10 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#about" class="nav-link">ABOUT</a>
-        <a href="#pillars" class="nav-link">PILLARS</a>
-        <a href="#signature-projects" class="nav-link">SIGNATURE WORKS</a>
-        <a href="#projects" class="nav-link">GITHUB REPOS</a>
+        <a href="#about" class="nav-link">ABOUT &amp; SKILLS</a>
+        <a href="#sai-contributions" class="nav-link">S&amp;AI PRs</a>
+        <a href="#projects" class="nav-link">PROJECTS</a>
+        <a href="#achievementsWrapper" class="nav-link">EDUCATION</a>
         <a href="#contact" class="nav-link">CONTACT</a>
       </nav>
 
@@ -151,11 +151,11 @@
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-inner">
       <a href="#hero" class="mobile-nav-item"><span>01</span> HOME</a>
-      <a href="#about" class="mobile-nav-item"><span>02</span> ABOUT SCHOLAR</a>
-      <a href="#pillars" class="mobile-nav-item"><span>03</span> THREE PILLARS</a>
-      <a href="#signature-projects" class="mobile-nav-item"><span>04</span> SIGNATURE WORKS</a>
-      <a href="#projects" class="mobile-nav-item"><span>05</span> GITHUB SPECIMENS</a>
-      <a href="#contact" class="mobile-nav-item"><span>06</span> GET IN TOUCH</a>
+      <a href="#about" class="mobile-nav-item"><span>02</span> ABOUT &amp; SKILLS</a>
+      <a href="#sai-contributions" class="mobile-nav-item"><span>03</span> S&amp;AI PRs</a>
+      <a href="#projects" class="mobile-nav-item"><span>04</span> PROJECTS</a>
+      <a href="#achievementsWrapper" class="mobile-nav-item"><span>05</span> EDUCATION</a>
+      <a href="#contact" class="mobile-nav-item"><span>06</span> CONTACT</a>
     </div>
   </div>
 
@@ -450,38 +450,39 @@
       <div class="carousel-outer" id="carouselOuter">
         <div class="carousel-track" id="carouselTrack">
 
-          <!-- Project 01: Uni-Sign -->
+          <!-- Project 01: Sign to Speech -->
           <article class="project-slide-card" data-accent-color="#E8590C">
             <div class="slide-inner">
               <div class="slide-meta-row">
                 <span class="project-number">01 // ASSISTIVE VISION &amp; AI</span>
                 <div class="project-tags">
-                  <span class="tag">PYTHON</span>
-                  <span class="tag">AI MODELS</span>
+                  <span class="tag">JAVASCRIPT</span>
                   <span class="tag">MEDIAPIPE</span>
                   <span class="tag">WEB SPEECH API</span>
-                  <span class="tag">JAVASCRIPT</span>
+                  <span class="tag">VITE</span>
                 </div>
               </div>
 
               <div class="slide-body">
                 <h3 class="project-title">
-                  Sign to Speech &mdash; <em>Sign Language</em> Gesture Recognition
+                  Sign to Speech (<em>sign_to_speech</em>)
                   <a href="https://github.com/ujjwalgupta2160/sign_to_speech" target="_blank" rel="noopener noreferrer" class="project-arrow" title="View on GitHub">&nearr;</a>
                 </h3>
                 
-                <p class="project-desc">
-                  Engineered my flagship real-time assistive accessibility application converting sign language gestures to speech. Built by integrating pre-trained Google MediaPipe spatial vision models with browser speech synthesis, orchestrated through modular Python and JavaScript pipelines.
-                </p>
+                <div class="rubric-project-details">
+                  <p><strong>Problem Statement:</strong> Real-time communication between sign-language users and non-signers often requires specialized hardware or heavy cloud round-trips, creating latency and accessibility barriers.</p>
+                  <p><strong>Solution Architecture:</strong> Client-side webcam pipeline extracting 21 3D hand landmarks per frame via pre-trained Google MediaPipe Hands models, classifying gestures, and dispatching instant audio output through the native Web Speech Synthesis API.</p>
+                  <p><strong>Individual Contribution:</strong> Sole author — designed the landmark-to-gesture mapping logic, integrated the MediaPipe model with browser speech synthesis, and built the Vite-bundled web interface.</p>
+                </div>
 
                 <div class="project-tech-badges">
                   <div class="tech-cell">
-                    <span class="cell-label">TRACKING PIPELINE</span>
-                    <span class="cell-val">21 3D Hand Landmarks @ 60 FPS</span>
+                    <span class="cell-label">TECH STACK</span>
+                    <span class="cell-val">JavaScript, Vite, MediaPipe, Web Speech API</span>
                   </div>
                   <div class="tech-cell">
-                    <span class="cell-label">AUDIO SYNTHESIS</span>
-                    <span class="cell-val">Native Web Speech API Engine</span>
+                    <span class="cell-label">DOCUMENTATION</span>
+                    <span class="cell-val"><a href="https://github.com/ujjwalgupta2160/sign_to_speech#readme" target="_blank" rel="noopener noreferrer" class="meta-link">README &amp; Source &nearr;</a></span>
                   </div>
                   <div class="tech-cell">
                     <span class="cell-label">REPOSITORY</span>
@@ -491,7 +492,7 @@
 
                 <div class="project-action-bar">
                   <a href="https://github.com/ujjwalgupta2160/sign_to_speech" target="_blank" rel="noopener noreferrer" class="btn-primary-pill btn-sm">
-                    <span>Inspect Code on GitHub (sign_to_speech)</span>
+                    <span>Inspect Code &amp; Docs on GitHub</span>
                     <span class="btn-arrow">&nearr;</span>
                   </a>
                 </div>
@@ -519,47 +520,49 @@
             </div>
           </article>
 
-          <!-- Project 02: Interactive Developer Portfolio -->
+          <!-- Project 02: LLM Pipeline Explorer -->
           <article class="project-slide-card" data-accent-color="#0F4C81">
             <div class="slide-inner">
               <div class="slide-meta-row">
-                <span class="project-number">02 // CREATIVE ENGINEERING</span>
+                <span class="project-number">02 // MULTI-MODEL AI SANDBOX</span>
                 <div class="project-tags">
                   <span class="tag">HTML5</span>
                   <span class="tag">CSS3</span>
                   <span class="tag">JAVASCRIPT</span>
-                  <span class="tag">RESPONSIVE DESIGN</span>
+                  <span class="tag">LLM PIPELINES</span>
                 </div>
               </div>
 
               <div class="slide-body">
                 <h3 class="project-title">
-                  Interactive <em>Developer</em> Portfolio
-                  <a href="https://github.com/ujjwalgupta2160/portfolio" target="_blank" rel="noopener noreferrer" class="project-arrow" title="View on GitHub">&nearr;</a>
+                  LLM Pipeline <em>Explorer</em>
+                  <a href="https://github.com/ujjwalgupta2160/LLM-Pipeline-Explorer" target="_blank" rel="noopener noreferrer" class="project-arrow" title="View on GitHub">&nearr;</a>
                 </h3>
                 
-                <p class="project-desc">
-                  Built a responsive web portfolio featuring custom CSS grid/flexbox layouts and interactive DOM animations following modern web standards. Engineered with modular architecture, GSAP scroll orchestration, and Lenis smooth inertial scrolling.
-                </p>
+                <div class="rubric-project-details">
+                  <p><strong>Problem Statement:</strong> Beginners experimenting with Large Language Models struggle to visualize how system prompts, context windows, and multi-step model chaining transform raw queries into structured outputs.</p>
+                  <p><strong>Solution Architecture:</strong> Lightweight zero-backend browser sandbox modeling sequential prompt-response stages across foundation LLM workflows with interactive stage inspection and visual data-flow nodes.</p>
+                  <p><strong>Individual Contribution:</strong> Sole author — architected the interactive pipeline visualizer, semantic HTML5/CSS3 layout, and prompt-stage state transitions.</p>
+                </div>
 
                 <div class="project-tech-badges">
                   <div class="tech-cell">
-                    <span class="cell-label">TYPOGRAPHY</span>
-                    <span class="cell-val">Playfair Display &bull; Jakarta Sans</span>
+                    <span class="cell-label">TECH STACK</span>
+                    <span class="cell-val">HTML5, CSS3, JavaScript, LLM Flows</span>
                   </div>
                   <div class="tech-cell">
-                    <span class="cell-label">LAYOUT ENGINE</span>
-                    <span class="cell-val">CSS Grid + Flexbox Modern Spec</span>
+                    <span class="cell-label">DOCUMENTATION</span>
+                    <span class="cell-val"><a href="https://github.com/ujjwalgupta2160/LLM-Pipeline-Explorer#readme" target="_blank" rel="noopener noreferrer" class="meta-link">README &amp; Source &nearr;</a></span>
                   </div>
                   <div class="tech-cell">
-                    <span class="cell-label">PERFORMANCE</span>
-                    <span class="cell-val">100 Lighthouse Target Score</span>
+                    <span class="cell-label">REPOSITORY</span>
+                    <span class="cell-val">ujjwalgupta2160/LLM-Pipeline-Explorer</span>
                   </div>
                 </div>
 
                 <div class="project-action-bar">
-                  <a href="https://github.com/ujjwalgupta2160/portfolio" target="_blank" rel="noopener noreferrer" class="btn-primary-pill btn-sm">
-                    <span>Inspect Code on GitHub</span>
+                  <a href="https://github.com/ujjwalgupta2160/LLM-Pipeline-Explorer" target="_blank" rel="noopener noreferrer" class="btn-primary-pill btn-sm">
+                    <span>Inspect Code &amp; Docs on GitHub</span>
                     <span class="btn-arrow">&nearr;</span>
                   </a>
                 </div>
@@ -575,8 +578,71 @@
                   <div class="ui-vector-circle"></div>
                 </div>
                 <div class="preview-meta">
-                  <span>STANDARDS: W3C / SEMANTIC DOM</span>
-                  <span>STYLE: MODERN EDITORIAL</span>
+                  <span>WORKFLOW: MULTI-STAGE LLM GRAPH</span>
+                  <span>UI: ZERO-DEPENDENCY WEB</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: Perplexity Explorer -->
+          <article class="project-slide-card" data-accent-color="#10B981">
+            <div class="slide-inner">
+              <div class="slide-meta-row">
+                <span class="project-number">03 // RETRIEVAL &amp; REASONING</span>
+                <div class="project-tags">
+                  <span class="tag">TYPESCRIPT</span>
+                  <span class="tag">AI SEARCH</span>
+                  <span class="tag">MODEL INTEGRATION</span>
+                </div>
+              </div>
+
+              <div class="slide-body">
+                <h3 class="project-title">
+                  Perplexity <em>Explorer</em>
+                  <a href="https://github.com/ujjwalgupta2160/perplexity-explorer" target="_blank" rel="noopener noreferrer" class="project-arrow" title="View on GitHub">&nearr;</a>
+                </h3>
+                
+                <div class="rubric-project-details">
+                  <p><strong>Problem Statement:</strong> Standard keyword search returns unranked link lists, whereas modern AI answer engines must combine retrieval, source grounding, and multi-step reasoning cleanly.</p>
+                  <p><strong>Solution Architecture:</strong> TypeScript-typed query-to-synthesis pipeline simulating retrieval-augmented generation (RAG) steps: query decomposition, source aggregation, and citation-backed response formatting.</p>
+                  <p><strong>Individual Contribution:</strong> Sole author — implemented the TypeScript pipeline modules, typed interfaces for search/synthesis stages, and repository documentation.</p>
+                </div>
+
+                <div class="project-tech-badges">
+                  <div class="tech-cell">
+                    <span class="cell-label">TECH STACK</span>
+                    <span class="cell-val">TypeScript, Node.js, Retrieval AI Models</span>
+                  </div>
+                  <div class="tech-cell">
+                    <span class="cell-label">DOCUMENTATION</span>
+                    <span class="cell-val"><a href="https://github.com/ujjwalgupta2160/perplexity-explorer" target="_blank" rel="noopener noreferrer" class="meta-link">Repository &amp; Source &nearr;</a></span>
+                  </div>
+                  <div class="tech-cell">
+                    <span class="cell-label">REPOSITORY</span>
+                    <span class="cell-val">ujjwalgupta2160/perplexity-explorer</span>
+                  </div>
+                </div>
+
+                <div class="project-action-bar">
+                  <a href="https://github.com/ujjwalgupta2160/perplexity-explorer" target="_blank" rel="noopener noreferrer" class="btn-primary-pill btn-sm">
+                    <span>Inspect Code on GitHub</span>
+                    <span class="btn-arrow">&nearr;</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-preview-box">
+                <div class="preview-backdrop" style="background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12), transparent 70%);"></div>
+                <div class="wireframe-ui-visual">
+                  <div class="ui-mesh-box b1"></div>
+                  <div class="ui-mesh-box b2"></div>
+                  <div class="ui-mesh-box b3"></div>
+                  <div class="ui-vector-circle"></div>
+                </div>
+                <div class="preview-meta">
+                  <span>ARCHITECTURE: RAG SYNTHESIS</span>
+                  <span>TYPED: STRICT TYPESCRIPT</span>
                 </div>
               </div>
             </div>
@@ -588,79 +654,71 @@
 
 
     <!-- ==========================================================================
-         5. CRAFTING MEMORABLE ENGINEERING EXPERIENCES (Matches Panel 3 in reference image)
+         5. ABOUT ME & VERIFIED SKILLS (Rubric Sections 1 & 2)
          ========================================================================== -->
     <section id="about" class="about-section">
       <div class="section-container">
         
         <div class="section-header-centered">
-          <span class="section-tag-pill">( WHAT SETS US APART )</span>
+          <span class="section-tag-pill">( 01 // ABOUT ME &amp; 02 // VERIFIED SKILLS )</span>
           <h2 class="about-headline reveal-text">
-            Crafting memorable <em>engineering</em> experiences
+            Engineering with <em>Python</em>, <em>C++</em> &amp; <em>Verifiable</em> Testing
           </h2>
+        </div>
+
+        <!-- Rubric Section 1: About Me (Concise 4-sentence paragraph) -->
+        <div class="rubric-about-card">
+          <span class="stack-tag">// 01 ABOUT ME</span>
+          <p class="rubric-about-text">
+            I am a first-year undergraduate pursuing a <strong>B.Tech in Computer Science &amp; Engineering (AI)</strong> at <strong>Newton School of Technology, Pune</strong> (Class of 2029). My primary technical focus is <strong>Python</strong> scripting and CLI automation, paired with <strong>C++</strong> algorithmic problem-solving, semantic <strong>HTML5/CSS3</strong> interfaces, and integrating pre-trained AI foundation models (such as MediaPipe and LLMs) into practical web tools. Through the <strong>S&amp;AI Open-Source</strong> program, I have authored deterministic Jest regression suites, mutation-catching Python verification runners, and code quality refactors across 10 pull requests in <code>S-AI-Projects/javascript-algorithms</code>. I am targeting <strong>Software Engineering</strong> and <strong>AI Engineering internships</strong> where I can build reliable, accessible user-facing software backed by automated verification.
+          </p>
         </div>
 
         <div class="apart-split-grid">
           
-          <!-- Left: 3 Core Highlights + Code Terminal -->
+          <!-- Left: Categorized Linked Skills + Code Terminal -->
           <div class="apart-left-col">
             
-            <div class="apart-highlight-item">
-              <div class="apart-item-icon">✦</div>
-              <div class="apart-item-text">
-                <h4 class="apart-item-title">Python &amp; AI Foundation Models</h4>
-                <p class="apart-item-desc">
-                  Primary development strength in Python: scripting, data workflows, and integrating diverse pre-trained AI foundation models (vision, LLMs, audio) to construct practical intelligent systems.
-                </p>
-              </div>
-            </div>
-
-            <div class="apart-highlight-item">
-              <div class="apart-item-icon">✦</div>
-              <div class="apart-item-text">
-                <h4 class="apart-item-title">Competitive Algorithmic Rigor (C++)</h4>
-                <p class="apart-item-desc">
-                  Secondary proficiency in C++ with extensive practice in STL, graph traversals, amortized complexity, and competitive mathematical problem-solving from ICPC preliminary contests.
-                </p>
-              </div>
-            </div>
-
-            <div class="apart-highlight-item">
-              <div class="apart-item-icon">✦</div>
-              <div class="apart-item-text">
-                <h4 class="apart-item-title">CLI Automation, HTML5 &amp; Modern CSS3</h4>
-                <p class="apart-item-desc">
-                  Proficient in shell scripting and Unix CLI utilities for seamless automation, paired with pixel-precise HTML5 &amp; CSS3 layout craft and working JavaScript knowledge.
-                </p>
-              </div>
-            </div>
-
-            <!-- Tech Stack Row -->
+            <!-- Rubric Section 2: Categorized Skills with Direct Proof Links -->
             <div class="tech-stack-row">
               <div class="stack-item">
                 <div class="stack-item-header">
-                  <span class="stack-tag">// 01 CORE LANGUAGES</span>
-                  <span class="stack-badge-tech">PRIMARY &amp; SECONDARY</span>
+                  <span class="stack-tag">// 01 PROGRAMMING LANGUAGES</span>
+                  <span class="stack-badge-tech">LINKED PROOF</span>
                 </div>
                 <div class="stack-chips">
-                  <span class="tech-chip highlight"><i class="chip-dot"></i>Python 3 (Primary &bull; Advanced)</span>
-                  <span class="tech-chip highlight"><i class="chip-dot"></i>C++ (Secondary &bull; ICPC)</span>
-                  <span class="tech-chip">JavaScript (Working Knowledge)</span>
+                  <a href="https://github.com/ujjwalgupta2160/hopper-lab/blob/main/summary.py" target="_blank" rel="noopener noreferrer" class="tech-chip highlight skill-proof-link" title="View Python code in hopper-lab"><i class="chip-dot"></i>Python 3 (Primary) &nearr;</a>
+                  <a href="https://codeforces.com/profile/Ujjwal_thecoder" target="_blank" rel="noopener noreferrer" class="tech-chip highlight skill-proof-link" title="View Codeforces C++ profile"><i class="chip-dot"></i>C++20 (Secondary &bull; ICPC) &nearr;</a>
+                  <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/58" target="_blank" rel="noopener noreferrer" class="tech-chip skill-proof-link" title="View JS refactor PR #58">JavaScript (S&amp;AI PR #58) &nearr;</a>
+                  <a href="https://github.com/ujjwalgupta2160/perplexity-explorer" target="_blank" rel="noopener noreferrer" class="tech-chip skill-proof-link" title="View TypeScript repo">TypeScript &nearr;</a>
                 </div>
-                <div class="stack-metric">PYTHON: MAIN ENGINE &bull; C++: HIGH-PERFORMANCE ALGORITHMS</div>
+                <div class="stack-metric">EVERY SKILL LINKS DIRECTLY TO APPLIED CODE OR PRs</div>
               </div>
 
               <div class="stack-item">
                 <div class="stack-item-header">
-                  <span class="stack-tag">// 02 CLI, SYSTEMS &amp; WEB</span>
-                  <span class="stack-badge-tech">AUTOMATION &amp; MODELS</span>
+                  <span class="stack-tag">// 02 CLI, TESTING &amp; TOOLS</span>
+                  <span class="stack-badge-tech">VERIFICATION</span>
                 </div>
                 <div class="stack-chips">
-                  <span class="tech-chip highlight"><i class="chip-dot"></i>CLI Tools &amp; Shell Scripting</span>
-                  <span class="tech-chip highlight"><i class="chip-dot"></i>HTML5 &amp; Modern CSS3</span>
-                  <span class="tech-chip">Foundation AI Model Integration</span>
+                  <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/62" target="_blank" rel="noopener noreferrer" class="tech-chip highlight skill-proof-link" title="Python mutation runner in PR #62"><i class="chip-dot"></i>Python Check Runners (PR #62) &nearr;</a>
+                  <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/54" target="_blank" rel="noopener noreferrer" class="tech-chip highlight skill-proof-link" title="Jest &amp; ESLint tests in PR #54"><i class="chip-dot"></i>Jest &amp; ESLint (PR #54) &nearr;</a>
+                  <a href="https://github.com/ujjwalgupta2160/hopper-lab" target="_blank" rel="noopener noreferrer" class="tech-chip skill-proof-link" title="CLI &amp; Shell tooling">Unix CLI &amp; Git Workflows &nearr;</a>
                 </div>
-                <div class="stack-metric">CLI AUTOMATION &bull; RESPONSIVE CSS &bull; MULTI-MODEL INTEGRATION</div>
+                <div class="stack-metric">TEST-DRIVEN VERIFICATION &amp; GIT PR WORKFLOWS</div>
+              </div>
+
+              <div class="stack-item">
+                <div class="stack-item-header">
+                  <span class="stack-tag">// 03 WEB &amp; AI MODEL INTEGRATION</span>
+                  <span class="stack-badge-tech">FRAMEWORKS &amp; APIs</span>
+                </div>
+                <div class="stack-chips">
+                  <a href="https://github.com/ujjwalgupta2160/portfolio" target="_blank" rel="noopener noreferrer" class="tech-chip highlight skill-proof-link" title="Semantic HTML5 &amp; CSS3 portfolio"><i class="chip-dot"></i>HTML5 &amp; CSS3 (Portfolio) &nearr;</a>
+                  <a href="https://github.com/ujjwalgupta2160/sign_to_speech" target="_blank" rel="noopener noreferrer" class="tech-chip highlight skill-proof-link" title="MediaPipe + Web Speech API"><i class="chip-dot"></i>Google MediaPipe &amp; Speech API &nearr;</a>
+                  <a href="https://github.com/ujjwalgupta2160/LLM-Pipeline-Explorer" target="_blank" rel="noopener noreferrer" class="tech-chip skill-proof-link" title="Foundation LLM Pipelines">LLM Pipeline Integration &nearr;</a>
+                </div>
+                <div class="stack-metric">ACCESSIBLE INTERFACES &amp; FOUNDATION MODEL ORCHESTRATION</div>
               </div>
             </div>
 
@@ -806,7 +864,7 @@ echo <span class="code-string">"STATUS:      HEALTHY &bull; 100/100 LIGHTHOUSE T
 
         </div>
 
-        <!-- Notable Achievements Block -->
+        <!-- Notable Achievements & Education Block (Rubric Section 5) -->
         <div class="achievements-wrapper" id="achievementsWrapper">
           <div class="achievements-bg-animation">
             <div class="achievements-dot-grid"></div>
@@ -816,39 +874,66 @@ echo <span class="code-string">"STATUS:      HEALTHY &bull; 100/100 LIGHTHOUSE T
 
           <div class="achievements-header">
             <div>
-              <h3 class="achievements-title">Notable <em>Achievements</em> &amp; Milestones</h3>
-              <p class="achievements-caption">Algorithmic complexity, competitive optimization, and standardized engineering excellence.</p>
+              <h3 class="achievements-title">Education &amp; <em>Verified</em> Achievements</h3>
+              <p class="achievements-caption">Academic degree track and externally verifiable engineering milestones with dates.</p>
             </div>
-            <span class="achievements-sub">// COMPUTATIONAL TRACK RECORD</span>
+            <span class="achievements-sub">// EDUCATION &amp; PROOF</span>
           </div>
 
           <div class="achievements-grid">
-            <!-- Achievement Card 1: ICPC -->
-            <div class="achievement-card" data-achievement-type="icpc">
+            <!-- Education Card -->
+            <div class="achievement-card" data-achievement-type="education">
               <div class="card-glow"></div>
-              
-              <div class="card-corner-ornament graph-ornament">
-                <svg viewBox="0 0 40 40" fill="none">
-                  <circle cx="10" cy="10" r="3" fill="var(--color-accent)"/>
-                  <circle cx="30" cy="14" r="3" fill="var(--color-text-main)"/>
-                  <circle cx="20" cy="30" r="3" fill="var(--color-accent)"/>
-                  <line x1="10" y1="10" x2="30" y2="14" stroke="var(--color-border-bright)" stroke-width="1.5"/>
-                  <line x1="30" y1="14" x2="20" y2="30" stroke="var(--color-border-bright)" stroke-width="1.5"/>
-                  <line x1="10" y1="10" x2="20" y2="30" stroke="var(--color-border-bright)" stroke-width="1.5"/>
-                </svg>
-              </div>
-
               <div class="achievement-top">
-                <span class="achievement-badge">ICPC PRELIMINARY ROUND</span>
-                <span class="achievement-tech">C++ / STL / GRAPH THEORY</span>
+                <span class="achievement-badge">EDUCATION (2025 &ndash; 2029)</span>
+                <span class="achievement-tech">EXPECTED GRAD: MAY 2029</span>
               </div>
-              <h4 class="achievement-role">ICPC Competitor</h4>
+              <h4 class="achievement-role">B.Tech in Computer Science &amp; AI</h4>
               <p class="achievement-description">
-                Solved complex algorithmic challenges under strict time and space complexity constraints using <strong>C++</strong> in the preliminary round of the International Collegiate Programming Contest (ICPC), applying dynamic programming, graph algorithms, and amortized data structures.
+                First-year undergraduate scholar at <strong>Newton School of Technology, Pune</strong>. Coursework focuses on Data Structures &amp; Algorithms, Python systems programming, Web Technologies, and Applied AI Foundations.
               </p>
               <div class="achievement-footer">
-                <span class="metric-pill">TIME COMPLEXITY: O(N log N)</span>
-                <span class="metric-pill">OPTIMIZED C++ PIPELINE</span>
+                <span class="metric-pill">FIRST YEAR (2025&ndash;2029)</span>
+                <a href="https://www.newtonschool.co/newton-school-of-technology-nst/home" target="_blank" rel="noopener noreferrer" class="codeforces-badge-pill">
+                  <span>NST PUNE</span>
+                  <span class="cf-arrow">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Achievement Card 1: S&AI Open-Source Contributions -->
+            <div class="achievement-card" data-achievement-type="sai">
+              <div class="card-glow"></div>
+              <div class="achievement-top">
+                <span class="achievement-badge">S&amp;AI OPEN-SOURCE &bull; NOV 2026</span>
+                <span class="achievement-tech">10 VERIFIED PRs (R51-T011..T020)</span>
+              </div>
+              <h4 class="achievement-role">S&amp;AI-Projects Contributor</h4>
+              <p class="achievement-description">
+                Submitted 10 verified Pull Requests (Nov 11&ndash;14, 2026) to <strong>S-AI-Projects/javascript-algorithms</strong> covering regression test suites, mutation-catching Python runners, JSDoc examples, and purity refactors.
+              </p>
+              <div class="achievement-footer">
+                <span class="metric-pill">DATE: NOV 11&ndash;14, 2026</span>
+                <a href="https://github.com/S-AI-Projects/javascript-algorithms/pulls?q=is%3Apr+author%3Aujjwalgupta2160" target="_blank" rel="noopener noreferrer" class="codeforces-badge-pill">
+                  <span>VERIFY ALL 10 PRs ON GITHUB</span>
+                  <span class="cf-arrow">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Achievement Card 2: ICPC & Codeforces -->
+            <div class="achievement-card" data-achievement-type="icpc">
+              <div class="card-glow"></div>
+              <div class="achievement-top">
+                <span class="achievement-badge">COMPETITIVE CODING &bull; 2026</span>
+                <span class="achievement-tech">C++ / STL / GRAPH THEORY</span>
+              </div>
+              <h4 class="achievement-role">ICPC Preliminary &amp; Codeforces</h4>
+              <p class="achievement-description">
+                Competed in algorithmic contests using <strong>C++</strong> (2025&ndash;2026), solving graph traversal, dynamic programming, and greedy optimization challenges under strict time and memory limits.
+              </p>
+              <div class="achievement-footer">
+                <span class="metric-pill">ACTIVE: 2025&ndash;2026</span>
                 <a href="https://codeforces.com/profile/Ujjwal_thecoder" target="_blank" rel="noopener noreferrer" class="codeforces-badge-pill" title="View Codeforces Profile">
                   <img src="https://userpic.codeforces.org/6159413/avatar/7cf7614d475033da.jpg" onerror="this.src='./images/ujjwal_blazer.jpg'" alt="Codeforces Ujjwal" class="cf-avatar-thumb" />
                   <span class="cf-bars">
@@ -856,41 +941,143 @@ echo <span class="code-string">"STATUS:      HEALTHY &bull; 100/100 LIGHTHOUSE T
                     <span class="cf-bar yellow"></span>
                     <span class="cf-bar blue"></span>
                   </span>
-                  <span>CODEFORCES (@Ujjwal_thecoder)</span>
+                  <span>VERIFY CODEFORCES (@Ujjwal_thecoder)</span>
                   <span class="cf-arrow">&nearr;</span>
                 </a>
-              </div>
-            </div>
-
-            <!-- Achievement Card 2: National Entrances -->
-            <div class="achievement-card" data-achievement-type="national">
-              <div class="card-glow"></div>
-
-              <div class="card-corner-ornament radar-ornament">
-                <svg viewBox="0 0 40 40" fill="none">
-                  <circle cx="20" cy="20" r="16" stroke="var(--color-border-bright)" stroke-dasharray="2 2"/>
-                  <circle cx="20" cy="20" r="8" stroke="var(--color-accent)"/>
-                  <line x1="4" y1="20" x2="36" y2="20" stroke="var(--color-border)"/>
-                  <line x1="20" y1="4" x2="20" y2="36" stroke="var(--color-border)"/>
-                </svg>
-              </div>
-
-              <div class="achievement-top">
-                <span class="achievement-badge">NATIONAL ENTRANCES</span>
-                <span class="achievement-tech">ANALYTICAL RIGOR</span>
-              </div>
-              <h4 class="achievement-role">Top Tier Aspirant</h4>
-              <p class="achievement-description">
-                Successfully qualified highly competitive National Engineering Entrance examinations including <strong>JEE Main</strong>, <strong>COMEDK</strong>, and <strong>VITEEE</strong>, demonstrating strong analytical and mathematical problem-solving velocity.
-              </p>
-              <div class="achievement-footer">
-                <span class="metric-pill">STANDARDIZED APTITUDE</span>
-                <span class="metric-pill">QUANTITATIVE FOUNDATION</span>
               </div>
             </div>
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5B. S&AI OPEN-SOURCE CONTRIBUTIONS (Rubric Section 3: S-AI-Projects/javascript-algorithms)
+         ========================================================================== -->
+    <section id="sai-contributions" class="sai-section">
+      <div class="section-container">
+        <div class="section-header-centered">
+          <span class="section-tag-pill">( 03 // S&amp;AI OPEN-SOURCE CONTRIBUTIONS )</span>
+          <h2 class="signature-title">
+            Pull Requests in <em>S-AI-Projects/javascript-algorithms</em>
+          </h2>
+          <p class="signature-subtitle">
+            Repository: <a href="https://github.com/S-AI-Projects/javascript-algorithms" target="_blank" rel="noopener noreferrer" class="meta-link"><strong>github.com/S-AI-Projects/javascript-algorithms</strong> &nearr;</a> &bull; Author: <a href="https://github.com/ujjwalgupta2160" target="_blank" rel="noopener noreferrer" class="meta-link"><strong>@ujjwalgupta2160</strong> &nearr;</a> (10 Submitted PRs, Nov 2026)
+          </p>
+        </div>
+
+        <div class="sai-pr-grid">
+          <!-- R51-T011 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T011</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/51" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #51 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">uniquePaths Contract Regression Tests</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Added explicit boundary tests (<code>1x1</code>, <code>3x2</code>, <code>2x3</code>, single-row/column grids), non-mutation assertions, and Python runner <code>work/R51-T011/check.py</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Guarantees DP grid traversal remains pure and stateless across repeated invocations.</p>
+          </article>
+
+          <!-- R51-T012 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T012</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/52" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #52 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">Document BucketSort Input Boundaries</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Documented input constraints and added Jest boundary tests (empty, single-element, sorted, reversed, duplicates) with <code>work/R51-T012/check.py</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Enforces deterministic sorting contracts and input immutability without altering core sorting logic.</p>
+          </article>
+
+          <!-- R51-T013 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T013</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/54" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #54 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">Deque Independent Reference Comparisons</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Added 24 literal deque scenarios, an independent array-based oracle, and <code>toArray()</code> freshness assertions.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Independently validates double-ended queue FIFO/LIFO invariants against a simple reference model.</p>
+          </article>
+
+          <!-- R51-T014 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T014</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/56" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #56 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">Selection Sort Invariant Property Tests</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Added 100 seeded numeric property tests, empty/single-item cases, and a mutation-detecting Python runner under <code>work/R51-T014/</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Proves output monotonicity, multiset preservation, and non-mutation of the source array.</p>
+          </article>
+
+          <!-- R51-T015 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T015</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/57" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #57 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">Deterministic Matrix Helper Verification</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Added isolated repeatable verification tests for the <code>matrix</code> helper in <code>resizeImageWidth.js</code> (seam carving).</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Confirms 2D matrix allocation is pure, deterministic, and free of shared-reference side effects.</p>
+          </article>
+
+          <!-- R51-T016 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T016</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/58" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #58 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">Prime Factors Extraction &amp; Purity Tests</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Extracted factor division into <code>extractFactor</code>, renamed <code>nn</code> to <code>remaining</code> in <code>primeFactors.js</code>, and pinned domain fixtures in <code>primeFactors.test.js</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Improves code readability while locking down prime sieve boundaries and argument purity.</p>
+          </article>
+
+          <!-- R51-T017 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T017</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/59" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #59 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">findAllPaths Executable Docs &amp; Tests</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Exported <code>findAllPaths</code> in <code>bfTravellingSalesman.js</code>, added JSDoc worked example, README table, 4 Jest tests, and mutation runner <code>work/R51-T017/check.py</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Makes graph path enumeration self-documenting and regression-tested against logic mutations.</p>
+          </article>
+
+          <!-- R51-T018 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T018</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/60" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #60 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">integerPartition Base-Case Coverage</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Added base-case and boundary regression tests for <code>integerPartition(0) === 1</code> in <code>integerPartition.test.js</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Exercises the DP initialization branch where the summand loop never runs, preventing silent base-case regressions.</p>
+          </article>
+
+          <!-- R51-T019 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T019</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/61" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #61 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">LinkedList deleteTail Complexity &amp; Tests</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Documented <code>deleteTail()</code> as O(n) time / O(1) space in <code>LinkedList.js</code>, added empty/singleton/3-node tests, and timing artifacts in <code>work/R51-T019/</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Clarifies linear tail-traversal cost and verifies pointer integrity across edge cases.</p>
+          </article>
+
+          <!-- R51-T020 -->
+          <article class="sai-pr-card">
+            <div class="sai-pr-top">
+              <span class="sai-task-id">R51-T020</span>
+              <a href="https://github.com/S-AI-Projects/javascript-algorithms/pull/62" target="_blank" rel="noopener noreferrer" class="sai-pr-link">PR #62 &nearr;</a>
+            </div>
+            <h4 class="sai-pr-title">Euclidean Algorithm Regression Coverage</h4>
+            <p class="sai-pr-desc"><strong>Modifications:</strong> Added focused regression tests for <code>(0, 0)</code> and <code>(252, 105)</code> in <code>euclideanAlgorithm.test.js</code> plus mutation check in <code>work/R51-T020/check.py</code>.</p>
+            <p class="sai-pr-rationale"><strong>Rationale:</strong> Catches boundary-comparison mutations in GCD computation while preserving 589/589 passing suite checks.</p>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -27,7 +27,7 @@ Open `http://localhost:3000` (or `http://localhost:8000`) in your browser.
 GitHub: [@ujjwalgupta2160](https://github.com/ujjwalgupta2160)  
 LinkedIn: [ujjwal-gupta-59076a439](https://www.linkedin.com/in/ujjwal-gupta-59076a439/)  
 Instagram: [@_ujjwal_0411](https://www.instagram.com/_ujjwal_0411/)  
-Codeforces: [@Ujjwal_thecoder](https://codeforces.com/profile/Ujjwal_thecoder)  
+Codeforces: [@Ujjwal_thecoder](https://codeforces.com/profile/Ujjwal_thecoder) (Rating: 679 · Newbie)  
 Email: ujjwalgupta2160@gmail.com
 
 ---
@@ -80,7 +80,7 @@ Email: ujjwalgupta2160@gmail.com
 - **WorldQuant BRAIN — Gold Level** · Certificate of Accomplishment · WorldQuant Challenge®
 - **WorldQuant BRAIN — Silver Level** · Certificate of Accomplishment · WorldQuant Challenge®
 - **Hacktoberfest '26** · Open-source participation · MLH + DEV · NST & ADYPU Pune
-- **Codeforces** · Active competitive programmer · [@Ujjwal_thecoder](https://codeforces.com/profile/Ujjwal_thecoder)
+- **Codeforces** · Rating: 679 (Newbie) · [@Ujjwal_thecoder](https://codeforces.com/profile/Ujjwal_thecoder)
 - LinkedIn Certifications: [View all](https://www.linkedin.com/in/ujjwal-gupta-59076a439/details/certifications/)
 
 ---

@@ -66,6 +66,9 @@ class SlidingIntro {
         if (window.motionOrchestrator?.lenis) {
           window.motionOrchestrator.lenis.start();
         }
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
       }
     });
 

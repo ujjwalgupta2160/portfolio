@@ -19,6 +19,11 @@ class MotionOrchestrator {
 
   // 1. Initialize Lenis Smooth Scroll & Sync with GSAP
   initLenis() {
+    if (typeof Lenis === 'undefined') {
+      this.lenis = null;
+      return;
+    }
+
     this.lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -30,16 +35,27 @@ class MotionOrchestrator {
       infinite: false
     });
 
-    // Sync Lenis scroll with GSAP ScrollTrigger
-    this.lenis.on('scroll', () => {
-      ScrollTrigger.update();
-    });
+    if (typeof gsap !== 'undefined') {
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        // Sync Lenis scroll with GSAP ScrollTrigger
+        this.lenis.on('scroll', () => {
+          ScrollTrigger.update();
+        });
+      }
 
-    gsap.ticker.add((time) => {
-      this.lenis.raf(time * 1000);
-    });
+      gsap.ticker.add((time) => {
+        this.lenis.raf(time * 1000);
+      });
 
-    gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        this.lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
   }
 
   // 2. Hero Headline Mouse Tilt & Parallax (60fps GPU-composited with quickTo)
@@ -244,7 +260,7 @@ class MotionOrchestrator {
     const achievementsWrapper = document.getElementById('achievementsWrapper');
     const achievementCards = document.querySelectorAll('.achievement-card');
 
-    if (!achievementsWrapper) return;
+    if (!achievementsWrapper || typeof gsap === 'undefined') return;
 
     if (achievementCards.length > 0) {
       // Set initial state explicitly so cards are visible even if ScrollTrigger doesn't fire
@@ -278,16 +294,22 @@ class MotionOrchestrator {
         const targetEl = document.querySelector(targetId);
         if (targetEl) {
           e.preventDefault();
-          this.lenis.scrollTo(targetEl, {
-            offset: 0,
-            duration: 1.6,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
-          });
+          if (this.lenis) {
+            this.lenis.scrollTo(targetEl, {
+              offset: 0,
+              duration: 1.6,
+              easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+            });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
 
           // Close mobile menu if open
           const mobileMenu = document.getElementById('mobileMenu');
+          const menuToggle = document.getElementById('menuToggle');
           if (mobileMenu?.classList.contains('is-active')) {
             mobileMenu.classList.remove('is-active');
+            menuToggle?.setAttribute('aria-expanded', 'false');
           }
         }
       });

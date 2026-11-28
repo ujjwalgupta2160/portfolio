@@ -38,11 +38,12 @@ Email: ujjwalgupta2160@gmail.com
 |---|---------|-------------|
 | 1 | **About Me** | 4-sentence bio — B.Tech CS & AI, NST Pune, Python + C++ focus, target roles |
 | 2 | **Skills** | Categorized tech skills linked to project code (Python, C++, CLI, HTML/CSS, JS) |
-| 3 | **S&AI Open-Source Contributions** | 10 pull requests (R51-T011 → R51-T020) with Task IDs, descriptions & rationale |
-| 4 | **Projects** | 3 featured projects with problem/solution/stack/contribution/repo links |
-| 5 | **Education & Achievements** | B.Tech at NST Pune + verified accomplishments with dates |
-| 6 | **Certificates** | WorldQuant BRAIN Gold & Silver, Codeforces ranking, Hacktoberfest, LinkedIn certs |
-| 7 | **Contact** | Email, GitHub, LinkedIn, Instagram, Codeforces — all verified public links |
+| 3 | **Currently Learning** | Active skill expansion: Java, Docker, n8n, Cloud, and C++ |
+| 4 | **S&AI Open-Source Contributions** | 10 pull requests (R51-T011 → R51-T020) with Task IDs, descriptions & rationale |
+| 5 | **Projects** | 3 featured projects with problem/solution/stack/contribution/repo links |
+| 6 | **Education & Achievements** | B.Tech at NST Pune + verified accomplishments with dates |
+| 7 | **Certificates** | WorldQuant BRAIN Gold & Silver, Codeforces ranking, Hacktoberfest, LinkedIn certs |
+| 8 | **Contact** | Email, GitHub, LinkedIn, Instagram, Codeforces — all verified public links |
 
 ---
 
@@ -95,6 +96,7 @@ Email: ujjwalgupta2160@gmail.com
 | **Animation** | GSAP (ScrollTrigger, quickTo, force3D) |
 | **3D / Canvas** | Three.js WebGL |
 | **AI / ML** | Google MediaPipe, Foundation LLMs |
+| **Currently Learning** | Java, Docker, n8n, Cloud, C++ |
 
 ---
 
@@ -109,8 +111,7 @@ poorfolio2/
 │   ├── intro.js            # Cinematic sliding intro (no audio)
 │   └── main.js             # Terminal, clipboard, carousel, nav logic
 ├── images/
-│   ├── ujjwal_blazer.jpg   # Profile photo (blazer)
-│   ├── ujjwal_blue_suit.jpg # Profile photo (blue suit)
+│   ├── stickman_story.jpg   # Minimalist stickman illustration (hero story banner)
 │   ├── worldquant_gold.jpg  # WorldQuant BRAIN Gold certificate
 │   └── worldquant_silver.jpg # WorldQuant BRAIN Silver certificate
 ├── certificates/

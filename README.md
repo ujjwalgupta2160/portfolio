@@ -50,8 +50,9 @@ Email: ujjwalgupta2160@gmail.com
 
 ### 1. LLM Playground
 - **Repo:** [ujjwalgupta2160/LLM_playground](https://github.com/ujjwalgupta2160/LLM_playground)
-- **Stack:** JavaScript · LLM Testing
-- **Description:** Interactive sandbox for experimenting with and stress-testing LLM prompts across different model configurations.
+- **Live Demo:** [llmplayground-jet.vercel.app](https://llmplayground-jet.vercel.app/)
+- **Stack:** JavaScript · Groq API · LLM Testing
+- **Description:** Codex-inspired LLM engineering playground powered by Groq API with 3D CPU logo, Matrix binary-rain animation, and real-time token inspector.
 
 ### 2. LLM Pipeline Explorer
 - **Repo:** [ujjwalgupta2160/LLM-Pipeline-Explorer](https://github.com/ujjwalgupta2160/LLM-Pipeline-Explorer)
@@ -61,8 +62,9 @@ Email: ujjwalgupta2160@gmail.com
 
 ### 3. Perplexity Explorer
 - **Repo:** [ujjwalgupta2160/perplexity-explorer](https://github.com/ujjwalgupta2160/perplexity-explorer)
-- **Stack:** TypeScript · Node.js · Retrieval AI Models
-- **Description:** TypeScript-typed RAG pipeline simulating retrieval-augmented generation: query decomposition, source aggregation, citation-backed responses.
+- **Live Demo:** [perplexity-explorer-ujjwal.vercel.app](https://perplexity-explorer-ujjwal.vercel.app/)
+- **Stack:** React 18 · TypeScript · Vite · Tailwind CSS · ONNX GPT-2
+- **Description:** Interactive Neural Language Model Lab — real-time perplexity, surprisal, next-word prediction, lookahead branching trees, and formula docs.
 
 ### 4. Developer Portfolio
 - **Repo:** [ujjwalgupta2160/portfolio](https://github.com/ujjwalgupta2160/portfolio)
